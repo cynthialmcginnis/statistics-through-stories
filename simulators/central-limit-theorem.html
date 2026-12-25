@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Limit Theorem Simulator</title>
+<style>
+  :root { color-scheme: light; --navy:#1F3B5C; --gold:#E8A33D; --line:#CCCCCC; --soft:#F2F5F9; --means:#c8620f; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin:0; background:#fff; color:#222; font:18px/1.55 Arial, Helvetica, sans-serif; }
+  main { max-width: 940px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 30px; line-height:1.2; color:var(--navy); border-bottom:3px solid var(--gold); padding-bottom:8px; margin:0 0 12px; }
+  h2 { font-size: 22px; color:var(--navy); margin: 30px 0 8px; }
+  p { margin: 0 0 12px; }
+  label { font-weight: bold; }
+  select, input[type=file], textarea, button { font: inherit; }
+  select { padding: 8px; border:1px solid #8593a3; border-radius:6px; background:#fff; max-width:100%; }
+  textarea { width:100%; height:110px; padding:8px; border:1px solid #8593a3; border-radius:6px; }
+  input[type=file] { max-width:100%; }
+  button { padding:9px 16px; border-radius:6px; border:2px solid var(--navy); background:#fff; color:var(--navy); font-weight:bold; cursor:pointer; }
+  button.main { background:var(--navy); color:#fff; }
+  button:hover { background:#e3eaf2; } button.main:hover { background:#2c5180; }
+  :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center; margin:0 0 12px; }
+  .box { background:var(--soft); border-left:6px solid var(--navy); padding:12px 16px; margin:12px 0; }
+  .box p:last-child { margin:0; }
+  #msg { font-weight:bold; min-height:1.55em; }
+  #msg.bad { color:#a32020; }
+  #n { width:min(300px,60vw); accent-color:var(--means); }
+  #nOut { font-size:26px; font-weight:bold; color:var(--navy); min-width:2ch; display:inline-block; }
+  svg { display:block; width:100%; height:auto; }
+  .wrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; margin:8px 0 16px; font-variant-numeric:tabular-nums; }
+  th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; }
+  thead th { background:var(--navy); color:#fff; }
+  .three { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+  details { margin:10px 0; } summary { cursor:pointer; font-weight:bold; color:var(--navy); }
+  #tip { position:fixed; pointer-events:none; background:#222; color:#fff; font-size:15px; line-height:1.35; padding:6px 10px; border-radius:6px; display:none; z-index:5; max-width:240px; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="../index.html" style="color:#1F5C99">&larr; All weeks</a></p>
+  <h1>Central Limit Theorem Simulator</h1>
+  <p>Take random samples from your data. Find the mean of each one. Then watch what the means do.</p>
+
+  <h2>1. Load Your Data</h2>
+  <div class="row">
+    <label for="example">Try an example</label>
+    <select id="example">
+      <option value="coffee">Coffee shop wait times (skewed right)</option>
+      <option value="gym">Gym arrival times (two peaks)</option>
+      <option value="dice">Dice rolls (flat)</option>
+    </select>
+  </div>
+  <details id="own">
+    <summary>Use my own data</summary>
+    <p style="margin-top:10px">Upload your data set as a CSV file, or copy a column from your spreadsheet and paste it here. Your data stays in your browser. Nothing is sent anywhere.</p>
+    <div class="row"><label for="file">CSV file</label><input type="file" id="file" accept=".csv,.txt,.tsv,text/csv,text/plain"></div>
+    <label for="paste">Or paste your data</label>
+    <textarea id="paste" placeholder="Wait time&#10;6&#10;4&#10;11"></textarea>
+    <div class="row" style="margin-top:8px"><button id="usePaste">Use pasted data</button></div>
+  </details>
+  <div class="row" id="colRow" hidden><label for="col">Numerical variable</label><select id="col"></select></div>
+  <p id="msg" role="status"></p>
+
+  <h2>2. Draw Random Samples</h2>
+  <div class="row">
+    <label for="n">Sample size, n</label>
+    <input type="range" id="n" min="1" max="50" value="5">
+    <span id="nOut" aria-hidden="true">5</span>
+  </div>
+  <div class="row">
+    <button class="main" data-draw="1">Draw 1 sample</button>
+    <button data-draw="10">Draw 10</button>
+    <button data-draw="100">Draw 100</button>
+    <button data-draw="1000">Draw 1,000</button>
+    <button id="reset">Start over</button>
+  </div>
+  <div class="row">
+    <label style="font-weight:normal"><input type="checkbox" id="curve" checked> Show the normal curve</label>
+    <label style="font-weight:normal"><input type="checkbox" id="zoom"> Zoom in on the sample means</label>
+  </div>
+  <div id="chart"></div>
+  <div class="row"><button id="save">Save this picture</button></div>
+
+  <h2>3. Compare the Theorem to Your Results</h2>
+  <div class="wrap"><table>
+    <thead><tr><th scope="col">Sample means</th><th scope="col">Theorem predicts</th><th scope="col">Your samples</th></tr></thead>
+    <tbody id="stats"></tbody>
+  </table></div>
+  <p id="note"></p>
+  <details><summary>Show the counts behind the graph of sample means</summary><div class="wrap" id="counts"></div></details>
+
+  <h2>4. See What Sample Size Does</h2>
+  <p>This draws 1,000 samples at each of three sizes. All three graphs use the same scale from left to right.</p>
+  <div class="row"><button id="compare">Compare n = 2, 10, and 30</button><button id="saveCmp" hidden>Save this picture</button></div>
+  <div id="cmp"></div>
+
+  <div class="box">
+    <p><strong>How this works:</strong> The simulator treats your data as the whole population. Each sample is drawn at random with replacement, so a value can be chosen more than once.</p>
+  </div>
+</main>
+<div id="tip"></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var BLUE = '#2a6fb8', ORANGE = '#c8620f', INK = '#222222', MUTED = '#555555', GRID = '#e3e6ea';
+  var MAX = 20000;
+
+  function expand(o) { var a = []; Object.keys(o).forEach(function (k) { for (var i = 0; i < o[k]; i++) a.push(+k); }); return a; }
+  var EX = {
+    coffee: { name: 'Wait time (minutes)', v: expand({2:1,3:1,4:9,5:14,6:15,7:10,8:7,9:7,10:7,11:7,12:7,13:7,14:2,15:2,16:1,17:1,18:1,19:1}) },
+    gym: { name: 'Arrival time (hour of the day)', v: expand({5:9,6:18,7:14,8:6,9:2,12:2,15:3,16:7,17:16,18:14,19:7,20:2}) },
+    dice: { name: 'Dice roll', v: expand({1:17,2:17,3:16,4:16,5:17,6:17}) }
+  };
+
+  var S = { pop: [], name: '', mu: 0, sigma: 0, g: 1, min: 0, max: 0, n: 5, means: [], last: null, table: null };
+
+  /* ---------- numbers ---------- */
+  function mean(a) { var t = 0; for (var i = 0; i < a.length; i++) t += a[i]; return t / a.length; }
+  function sdPop(a, m) { var t = 0; for (var i = 0; i < a.length; i++) t += (a[i] - m) * (a[i] - m); return Math.sqrt(t / a.length); }
+  function sdSample(a, m) { return a.length < 2 ? NaN : sdPop(a, m) * Math.sqrt(a.length / (a.length - 1)); }
+  function fmt(x) {
+    if (!isFinite(x)) return '\u2014';
+    var d = S.sigma >= 100 ? 1 : S.sigma >= 1 ? 2 : S.sigma >= 0.1 ? 3 : 4;
+    return x.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function short(x) { return (+x.toPrecision(6)).toLocaleString('en-US', { maximumFractionDigits: 6 }); }
+  function lattice(v, min, max) {   /* smallest step between possible values */
+    var p = 1, k = 0;
+    while (k < 4 && v.some(function (x) { return Math.abs(x * p - Math.round(x * p)) > 1e-6; })) { p *= 10; k++; }
+    if (v.some(function (x) { return Math.abs(x * p - Math.round(x * p)) > 1e-6; })) return (max - min) * 1e-5;
+    var g = 0;
+    v.forEach(function (x) { var a = Math.round((x - min) * p), b = g; while (b) { var t = a % b; a = b; b = t; } g = a; });
+    return g / p;
+  }
+
+  /* ---------- reading data ---------- */
+  function toNum(s) {
+    s = String(s).trim().replace(/^\$/, '').replace(/%$/, '');
+    if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) s = s.replace(/,/g, '');
+    return s !== '' && /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? +s : NaN;
+  }
+  function parse(text, delim) {
+    var rows = [], row = [], f = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === delim) { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+      else if (c !== '\r') f += c;
+    }
+    row.push(f); rows.push(row);
+    return rows.filter(function (r) { return r.some(function (x) { return x.trim() !== ''; }); });
+  }
+  function readText(text) {
+    text = text.replace(/^\uFEFF/, '').trim();
+    if (!text) throw 'There is no data yet. Paste a column of numbers or choose a file.';
+    if (/^PK/.test(text) || text.indexOf('\u0000') >= 0) throw 'That looks like an Excel file. In Excel or Google Sheets, save it as a CSV file and try again.';
+    var lines = text.split(/\r?\n/).filter(function (l) { return l.trim(); }), rows;
+    if (lines.length === 1) rows = text.split(/[,;\s]+/).filter(Boolean).map(function (x) { return [x]; });
+    else if (text.indexOf('\t') >= 0) rows = parse(text, '\t');
+    else if (lines.every(function (l) { return !isNaN(toNum(l)); })) rows = lines.map(function (l) { return [l]; });
+    else if (lines[0].indexOf(',') < 0 && lines[0].indexOf(';') >= 0) rows = parse(text, ';');
+    else rows = lines[0].indexOf(',') >= 0 ? parse(text, ',') : lines.map(function (l) { return [l.trim().replace(/^"(.*)"$/, '$1')]; });
+    var head = rows[0].every(function (x) { return isNaN(toNum(x)); }), w = Math.max.apply(null, rows.map(function (r) { return r.length; }));
+    var body = head ? rows.slice(1) : rows, cols = [];
+    for (var j = 0; j < w; j++) {
+      var filled = body.map(function (r) { return (r[j] || '').trim(); }).filter(Boolean);
+      var nums = filled.map(toNum).filter(function (x) { return !isNaN(x); });
+      if (nums.length >= 10 && nums.length >= 0.8 * filled.length) {
+        cols.push({ name: (head && rows[0][j] && rows[0][j].trim()) || (w > 1 ? 'Column ' + (j + 1) : 'My data'), v: nums, skipped: body.length - nums.length,
+          id: nums.every(function (x, i) { return i === 0 || x === nums[i - 1] + 1; }) });
+      }
+    }
+    if (!cols.length) throw 'I could not find a numerical variable with at least 10 values. Check that your column contains only numbers.';
+    return cols;
+  }
+  function say(t, bad) { $('msg').textContent = t; $('msg').className = bad ? 'bad' : ''; }
+  function loadCols(cols) {
+    S.table = cols;
+    $('col').innerHTML = '';
+    cols.forEach(function (c, i) { var o = document.createElement('option'); o.value = i; o.textContent = c.name; $('col').appendChild(o); });
+    $('colRow').hidden = cols.length < 2;
+    var k = 0; while (k < cols.length - 1 && cols[k].id) k++;
+    $('col').value = k; use(cols[k]);
+  }
+  function use(c) {
+    var min = Math.min.apply(null, c.v), max = Math.max.apply(null, c.v);
+    if (min === max) { say('Every value of ' + c.name + ' is the same. Choose a variable that changes.', true); return; }
+    S.pop = c.v; S.name = c.name; S.min = min; S.max = max;
+    S.mu = mean(c.v); S.sigma = sdPop(c.v, S.mu); S.g = lattice(c.v, min, max);
+    say(c.name + ': ' + c.v.length + ' values loaded.' + (c.skipped ? ' Skipped ' + c.skipped + ' rows without a number.' : ''));
+    $('cmp').innerHTML = ''; $('saveCmp').hidden = true;
+    reset();
+  }
+  function tryRead(t) { try { loadCols(readText(t)); } catch (e) { say(typeof e === 'string' ? e : 'I could not read that data. Try pasting one column of numbers.', true); } }
+
+  /* ---------- sampling ---------- */
+  function sample(n) { var a = new Array(n); for (var i = 0; i < n; i++) a[i] = S.pop[Math.floor(Math.random() * S.pop.length)]; return a; }
+  function draw(k) {
+    k = Math.min(k, MAX - S.means.length);
+    if (k <= 0) { say('You have ' + MAX.toLocaleString() + ' samples. Start over to draw more.'); return; }
+    for (var i = 0; i < k; i++) { S.last = sample(S.n); S.means.push(mean(S.last)); }
+    render();
+  }
+  function reset() { S.means = []; S.last = null; render(); }
+
+  /* Bins line up with the values a mean can take, so no bar is empty by accident. */
+  function binner(n) {
+    var unit = S.g / n, target = n === 1 ? (S.max - S.min) / 18 : 0.4 * S.sigma / Math.sqrt(n);
+    var w = Math.max(1, Math.round(target / unit)) * unit;
+    return { w: w, o: S.min - unit / 2 };
+  }
+  function hist(vals, b) {
+    var m = {}; vals.forEach(function (x) { var i = Math.floor((x - b.o) / b.w + 1e-9); m[i] = (m[i] || 0) + 1; });
+    return Object.keys(m).map(function (i) { return { a: b.o + i * b.w, b: b.o + (+i + 1) * b.w, c: m[i] }; }).sort(function (x, y) { return x.a - y.a; });
+  }
+
+  /* ---------- drawing ---------- */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function text(x, y, s, o) { o = o || {}; return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-family="Arial, Helvetica, sans-serif" font-size="' + (o.size || 14) + '" fill="' + (o.fill || MUTED) + '" text-anchor="' + (o.a || 'middle') + '"' + (o.bold ? ' font-weight="bold"' : '') + '>' + esc(s) + '</text>'; }
+  function line(x1, y1, x2, y2, c, w, dash) { return '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + c + '" stroke-width="' + (w || 1) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>'; }
+  function ticks(a, b, k) {
+    var r = (b - a) / k, p = Math.pow(10, Math.floor(Math.log10(r))), m = r / p, s = (m > 5 ? 10 : m > 2 ? 5 : m > 1 ? 2 : 1) * p, out = [];
+    for (var i = Math.ceil(a / s - 1e-9); i * s <= b + 1e-9 * s; i++) out.push(+(i * s).toPrecision(12));
+    return out;
+  }
+  function domain() { var b = binner(1), h = hist(S.pop, b), pad = (S.max - S.min) * 0.03; return [h[0].a - pad, h[h.length - 1].b + pad]; }
+
+  function panel(p) { /* one histogram: x0,x1,y0,y1 pixels, d domain */
+    var X = function (v) { return p.x0 + (v - p.d[0]) / (p.d[1] - p.d[0]) * (p.x1 - p.x0); };
+    var peak = Math.max.apply(null, p.h.map(function (b) { return b.c; }).concat([1]));
+    var N = p.h.reduce(function (t, b) { return t + b.c; }, 0), k = p.curve && N ? N * p.w / (p.se * Math.sqrt(2 * Math.PI)) : 0;
+    var top = Math.max(peak, k) * 1.06, Y = function (c) { return p.y1 - c / top * (p.y1 - p.y0); }, o = '';
+    if (!p.bare && N) ticks(0, top, 4).forEach(function (t) { if (t % 1 === 0) { if (t) o += line(p.x0, Y(t), p.x1, Y(t), GRID); o += text(p.x0 - 8, Y(t) + 5, t.toLocaleString('en-US'), { a: 'end', size: 13 }); } });
+    p.h.forEach(function (b) {
+      var a = Math.max(X(b.a), p.x0), e = Math.min(X(b.b), p.x1); if (e <= a) return;
+      var gap = e - a > 6 ? 1 : e - a > 3 ? 0.5 : 0, y = Y(b.c);
+      o += '<rect x="' + (a + gap).toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + (e - a - 2 * gap).toFixed(2) + '" height="' + (p.y1 - y).toFixed(2) + '" fill="' + p.color + '"/>';
+      var u = p.unit, lo = b.a + u / 2, hi = b.b - u / 2, lab = hi - lo < u * 0.01 ? short(lo) : short(+lo.toFixed(4)) + ' to ' + short(+hi.toFixed(4));
+      o += '<rect x="' + a.toFixed(2) + '" y="' + p.y0 + '" width="' + (e - a).toFixed(2) + '" height="' + (p.y1 - p.y0) + '" fill="#ffffff" fill-opacity="0" data-t="' + esc(p.what + ' ' + lab + ': ' + b.c.toLocaleString('en-US')) + '"/>';
+    });
+    if (k) {
+      var pts = []; for (var i = 0; i <= 160; i++) { var v = p.d[0] + (p.d[1] - p.d[0]) * i / 160, z = (v - S.mu) / p.se; pts.push(X(v).toFixed(1) + ',' + Y(k * Math.exp(-z * z / 2)).toFixed(1)); }
+      o += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + INK + '" stroke-width="2" pointer-events="none"/>';
+    }
+    o += line(p.x0, p.y1, p.x1, p.y1, '#8a8a8a');
+    ticks(p.d[0], p.d[1], p.bare ? 4 : Math.max(4, Math.round((p.x1 - p.x0) / 90))).forEach(function (t) { o += line(X(t), p.y1, X(t), p.y1 + 5, '#8a8a8a') + text(X(t), p.y1 + 20, short(t), { size: 13 }); });
+    return { svg: o, X: X };
+  }
+  function svg(w, h, body, label) { return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(label) + '"><rect width="' + w + '" height="' + h + '" fill="#ffffff"/>' + body + '</svg>'; }
+
+  function render() {
+    if (!S.pop.length) return;
+    var W = Math.max(330, Math.min(908, $('chart').clientWidth || 800)), x0 = 50, x1 = W - 14, d = domain(), se = S.sigma / Math.sqrt(S.n), o = '';
+    var small = W < 560, nm = S.name.length > (small ? 26 : 60) ? S.name.slice(0, small ? 25 : 59) + '\u2026' : S.name;
+    /* population */
+    var b1 = binner(1), A = panel({ x0: x0, x1: x1, y0: 52, y1: 190, d: d, h: hist(S.pop, b1), w: b1.w, unit: S.g, color: BLUE, what: 'Value' });
+    o += text(x0, 20, 'Your data: ' + nm, { a: 'start', size: 17, bold: true, fill: INK });
+    o += text(x0, 40, 'Mean ' + fmt(S.mu) + ', standard deviation ' + fmt(S.sigma), { a: 'start' }) + A.svg;
+    /* one sample */
+    var y = 246;
+    o += text(x0, y, S.last ? 'Latest sample: ' + S.n + (S.n === 1 ? ' value' : ' values') : 'Latest sample', { a: 'start', size: 17, bold: true, fill: INK });
+    if (S.last) {
+      var m = mean(S.last), stack = {}, most = 0;
+      S.last.forEach(function (v) { stack[v] = (stack[v] || 0) + 1; most = Math.max(most, stack[v]); });
+      var step = Math.min(12, 56 / most), base = y + 82;
+      o += text(x0, y + 20, 'Its mean is ' + fmt(m), { a: 'start' });
+      Object.keys(stack).forEach(function (v) { for (var i = 0; i < stack[v]; i++) o += '<circle cx="' + A.X(+v).toFixed(1) + '" cy="' + (base - 6 - i * step).toFixed(1) + '" r="5" fill="' + BLUE + '" stroke="#ffffff" stroke-width="1"/>'; });
+      o += line(x0, base, x1, base, '#8a8a8a');
+      var mx = A.X(m);
+      o += '<path d="M' + mx.toFixed(1) + ' ' + (base + 1) + 'l8 14h-16z" fill="' + ORANGE + '"/>' + text(Math.min(Math.max(mx, x0 + 20), x1 - 20), base + 31, 'mean', { size: 13, fill: INK });
+    } else o += text(x0, y + 24, 'Draw a sample to see its values here.', { a: 'start' });
+    /* means */
+    y = 400;
+    var b = binner(S.n), z = $('zoom').checked, dm = z ? [S.mu - 4.5 * se, S.mu + 4.5 * se] : d;
+    o += text(x0, y, (small ? 'Means: ' : 'Sample means: ') + S.means.length.toLocaleString('en-US') + (S.means.length === 1 ? ' sample' : ' samples') + (small ? ', n = ' : ' of n = ') + S.n, { a: 'start', size: 17, bold: true, fill: INK });
+    o += text(x0, y + 20, z ? (small ? 'Zoomed in. Different scale.' : 'Zoomed in. This scale is different from your data above.') : small ? 'Same scale as your data above.' : 'Each bar counts sample means. Same left-to-right scale as your data above.', { a: 'start' });
+    var B = panel({ x0: x0, x1: x1, y0: y + 34, y1: y + 214, d: dm, h: hist(S.means, b), w: b.w, unit: S.g / S.n, color: ORANGE, curve: $('curve').checked, se: se, what: 'Mean' });
+    o += B.svg;
+    if (S.last) { var q = B.X(mean(S.last)); if (q >= x0 && q <= x1) o += '<path d="M' + q.toFixed(1) + ' ' + (y + 215) + 'l6 10h-12z" fill="' + ORANGE + '"/>'; }
+    if (!S.means.length) o += text((x0 + x1) / 2, y + 130, 'Your sample means will pile up here.', { size: 16 });
+    $('chart').innerHTML = svg(W, y + 246, o, 'Histogram of ' + S.name + ', the latest random sample, and a histogram of ' + S.means.length + ' sample means for n = ' + S.n + '. The table below gives the results.');
+    stats(se, b);
+  }
+
+  function stats(se, b) {
+    var N = S.means.length, m = N ? mean(S.means) : NaN, s = N > 1 ? sdSample(S.means, m) : NaN;
+    var within = function (k) { return N ? Math.round(100 * S.means.filter(function (x) { return Math.abs(x - S.mu) <= k * se + 1e-9; }).length / N) + '%' : '\u2014'; };
+    var rows = [['Mean', fmt(S.mu) + ' (same as your data)', fmt(m)],
+      ['Standard deviation', fmt(se) + ' (\u03C3 \u00F7 \u221An = ' + fmt(S.sigma) + ' \u00F7 \u221A' + S.n + ')', fmt(s)],
+      ['Within 1 standard deviation', 'About 68% if normal', within(1)],
+      ['Within 2 standard deviations', 'About 95% if normal', within(2)]];
+    $('stats').innerHTML = rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>'; }).join('');
+    $('note').textContent = N < 100 ? 'Draw at least 100 samples before you compare. The match gets closer as you add samples.' : S.n === 1 ? 'With n = 1, each mean is just one value. The graph copies the shape of your data.' : '';
+    $('counts').innerHTML = N ? '<table><thead><tr><th scope="col">Sample mean</th><th scope="col">Count</th></tr></thead><tbody>' + hist(S.means, b).map(function (h) { var u = S.g / S.n / 2, lo = +(h.a + u).toFixed(4), hi = +(h.b - u).toFixed(4); return '<tr><td>' + (hi > lo ? short(lo) + ' to ' + short(hi) : short(lo)) + '</td><td>' + h.c + '</td></tr>'; }).join('') + '</tbody></table>' : '<p>No samples yet.</p>';
+  }
+
+  function compare() {
+    if (!S.pop.length) return;
+    var d = domain(), out = '', w = 300, h = 270;
+    [2, 10, 30].forEach(function (n) {
+      var v = []; for (var i = 0; i < 1000; i++) v.push(mean(sample(n)));
+      var b = binner(n), se = S.sigma / Math.sqrt(n), m = mean(v);
+      var P = panel({ x0: 12, x1: w - 12, y0: 58, y1: 236, d: d, h: hist(v, b), w: b.w, unit: S.g / n, color: ORANGE, curve: $('curve').checked, se: se, bare: true, what: 'Mean' });
+      out += svg(w, h, text(12, 20, 'n = ' + n, { a: 'start', size: 17, bold: true, fill: INK }) + text(12, 40, 'Standard deviation ' + fmt(sdSample(v, m)), { a: 'start' }) + P.svg, '1,000 sample means with n = ' + n + '. Standard deviation ' + fmt(sdSample(v, m)));
+    });
+    $('cmp').innerHTML = '<div class="three">' + out + '</div><p>Each graph is drawn to fill its own height, so compare the widths and the shapes, not the heights.</p>';
+    $('saveCmp').hidden = false;
+  }
+
+  /* ---------- saving ---------- */
+  function savePicture(svgs, file) {
+    var pad = 14, W = 0, H = 0, k = 2;
+    svgs.forEach(function (s) { W += +s.getAttribute('width'); H = Math.max(H, +s.getAttribute('height')); });
+    var c = document.createElement('canvas'); c.width = (W + 2 * pad) * k; c.height = (H + 2 * pad) * k;
+    var g = c.getContext('2d'); g.scale(k, k); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+    var x = pad, left = svgs.length;
+    svgs.forEach(function (s) {
+      var at = x; x += +s.getAttribute('width');
+      var im = new Image();
+      im.onload = function () {
+        g.drawImage(im, at, pad);
+        if (--left === 0) c.toBlob(function (bl) { var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = file; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000); });
+      };
+      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(s));
+    });
+  }
+
+  /* ---------- events ---------- */
+  $('example').onchange = function () { loadCols([EX[this.value]]); };
+  $('usePaste').onclick = function () { tryRead($('paste').value); };
+  $('file').onchange = function () { var f = this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { tryRead(String(r.result)); }; r.onerror = function () { say('I could not open that file.', true); }; r.readAsText(f); };
+  $('col').onchange = function () { use(S.table[+this.value]); };
+  $('n').oninput = function () { S.n = +this.value; $('nOut').textContent = S.n; reset(); };
+  document.querySelectorAll('[data-draw]').forEach(function (b) { b.onclick = function () { draw(+b.dataset.draw); }; });
+  $('reset').onclick = reset; $('curve').onchange = render; $('zoom').onchange = render; $('compare').onclick = compare;
+  $('save').onclick = function () { savePicture([$('chart').querySelector('svg')], 'CLT samples n' + S.n + '.png'); };
+  $('saveCmp').onclick = function () { savePicture([].slice.call($('cmp').querySelectorAll('svg')), 'CLT comparison.png'); };
+  document.addEventListener('pointermove', function (e) {
+    var t = e.target.getAttribute && e.target.getAttribute('data-t'), tip = $('tip');
+    if (!t) { tip.style.display = 'none'; return; }
+    tip.textContent = t; tip.style.display = 'block';
+    tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + 'px'; tip.style.top = (e.clientY - 42) + 'px';
+  });
+  var last = innerWidth; addEventListener('resize', function () { if (innerWidth !== last) { last = innerWidth; render(); } });
+  loadCols([EX.coffee]);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Are the Chances?</title>
+<style>body{margin:0;padding:24px 16px 48px}body>*{margin-left:auto!important;margin-right:auto!important}</style>
+</head>
+<body>
+<p style="font-family: Arial, Helvetica, sans-serif; font-size: 17px; max-width: 900px;"><a href="../index.html" style="color: #1F5C99;">&larr; All weeks</a></p>
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 19px; line-height: 1.6; color: #222222; max-width: 900px;">
+
+<h2 style="color: #1F3B5C; border-bottom: 3px solid #E8A33D; padding-bottom: 6px; margin-top: 0;">Project Week 3: What Are the Chances?</h2>
+
+<p>You know what is typical in your story. Now ask how likely things are. If you choose one row of your data at random, what are the chances it is a certain kind of customer, player, or game?</p>
+
+<p>Use the same data set. You will count, build a table, and turn the counts into probabilities. Because your data is a sample, your probabilities are <strong>estimates</strong> for the population.</p>
+
+<h3 style="color: #1F3B5C; margin-bottom: 8px;">Choose Your Table</h3>
+<p style="margin-top: 0;">Choose the table that tells the better story. You need only one.</p>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+  <tr style="background-color: #1F3B5C; color: #FFFFFF;">
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Table</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">What It Uses</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Choose It When</th>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">Contingency table</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">Two categorical variables</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">You want to know if two parts of your story are connected</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">Frequency table</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">One variable: a categorical variable, or a numerical variable sorted into classes</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">You want to look closely at one part of your story</td>
+  </tr>
+</table>
+<h3 style="color: #1F3B5C; margin-bottom: 8px;">Example A: Contingency Table</h3>
+<p style="margin-top: 0;">These are made-up results for 100 coffee shop customers.</p>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+  <tr style="background-color: #1F3B5C; color: #FFFFFF;">
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Drink</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Takeout</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Dine-In</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Total</th>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">Coffee</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">40</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">15</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">55</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">Tea</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">10</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">15</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">25</td>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">Smoothie</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">12</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">8</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">20</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">Total</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">62</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">38</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">100</td>
+  </tr>
+</table>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+  <tr style="background-color: #1F3B5C; color: #FFFFFF;">
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Probability</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Work</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Answer</th>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">P(coffee)</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">55 &divide; 100</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.550</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">P(coffee and takeout)</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">40 &divide; 100</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.400</td>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">P(coffee or takeout)</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">(55 + 62 &minus; 40) &divide; 100</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.770</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">P(coffee, given takeout)</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">40 &divide; 62</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.645</td>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">P(coffee, given dine-in)</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">15 &divide; 38</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.395</td>
+  </tr>
+</table>
+<p><strong>Watch the last two.</strong> The word &ldquo;given&rdquo; changes the total. You look only at the takeout customers, so you divide by 62, not 100. In the &ldquo;or&rdquo; problem, you subtract 40 because those customers were counted twice.</p>
+
+<div style="background-color: #F2F5F9; border-left: 6px solid #1F3B5C; padding: 12px 18px; margin: 16px 0;">
+<p style="margin: 0;"><strong style="color: #1F3B5C;">The story:</strong> The takeout crowd runs on coffee. About 65% of takeout customers order it, compared to about 39% of dine-in customers. In this sample, what people drink is connected to whether they stay.</p>
+</div>
+
+<h3 style="color: #1F3B5C; margin-bottom: 8px;">Example B: Frequency Table</h3>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+  <tr style="background-color: #1F3B5C; color: #FFFFFF;">
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Drink</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Frequency</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Relative Frequency</th>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">Coffee</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">55</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.55</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">Tea</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">25</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.25</td>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">Smoothie</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">20</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.20</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">Total</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">100</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">1.00</td>
+  </tr>
+</table>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+  <tr style="background-color: #1F3B5C; color: #FFFFFF;">
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Probability</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Work</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Answer</th>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">P(coffee)</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">55 &divide; 100</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.550</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">P(not coffee)</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">1 &minus; 0.550</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.450</td>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">P(coffee or tea)</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">(55 + 25) &divide; 100</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.800</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">P(two customers both order coffee)</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">(55 &divide; 100) &times; (54 &divide; 99)</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.300</td>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">P(neither of two customers orders coffee)</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">(45 &divide; 100) &times; (44 &divide; 99)</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">0.200</td>
+  </tr>
+</table>
+<p><strong>Watch the last two.</strong> You choose two different customers. After the first coffee customer, 54 coffee customers are left out of 99 people. The same thing happens with the 45 customers who did not order coffee.</p>
+
+<div style="background-color: #F2F5F9; border-left: 6px solid #1F3B5C; padding: 12px 18px; margin: 16px 0;">
+<p style="margin: 0;"><strong style="color: #1F3B5C;">The story:</strong> Coffee is the favorite, but it isn&rsquo;t the whole business. Almost half of the customers, 45%, order something else. If you pick two customers at random, there is only a 30% chance that both ordered coffee.</p>
+</div>
+
+<h3 style="color: #1F3B5C; margin-bottom: 8px;">Step 1: Build Your Table</h3>
+<p style="margin-top: 0;">Count the rows in your data set and build your table. Then check the total. It must equal the number of rows in your data, which is 100 for most of you. If it doesn&rsquo;t, count again before you go on.</p>
+
+<h3 style="color: #1F3B5C; margin-bottom: 8px;">Step 2: Find Your Probabilities</h3>
+<p style="margin-top: 0;">Use Desmos and show your work. Round to three decimal places.</p>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+  <tr style="background-color: #1F3B5C; color: #FFFFFF;">
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;"></th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Contingency Table</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Frequency Table</th>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">1</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">P(A)</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">P(A)</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">2</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">P(A and B)</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">P(not A)</td>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">3</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">P(A or B)</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">P(A or B), using two different groups</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">4</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">P(A, given B)</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">P(two random choices are both A)</td>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">5</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">P(A, given not B)</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">P(neither of two random choices is A)</td>
+  </tr>
+</table>
+<p>Replace A and B with names from your own story, such as &ldquo;coffee&rdquo; and &ldquo;takeout.&rdquo; In a contingency table, A comes from one variable and B comes from the other.</p>
+
+<h3 style="color: #1F3B5C; margin-bottom: 8px;">Step 3: Write Your First Draft, Without GenAI</h3>
+<p style="margin-top: 0;">Write one paragraph that tells this part of your story. Use at least three of your probabilities and answer these questions:</p>
+<ul>
+  <li>What is likely, and what is unlikely?</li>
+  <li>What surprised you?</li>
+  <li><strong>Contingency table:</strong> Compare probabilities 4 and 5. Are your two variables connected? If the probabilities are far apart, they are connected in your sample.</li>
+  <li><strong>Frequency table:</strong> Does one group dominate your story, or do the groups share it?</li>
+</ul>
+
+<h3 style="color: #1F3B5C; margin-bottom: 8px;">Step 4: Test Your Story With GenAI</h3>
+<p style="margin-top: 0;">Copy this prompt into a GenAI tool. Replace the words in brackets with your own work.</p>
+
+<div style="background-color: #F2F5F9; border-left: 6px solid #E8A33D; padding: 12px 18px; margin: 16px 0;">
+<p style="margin-top: 0;">Act as a careful reader who knows introductory probability. I am using a sample of 100 [customers, players, workouts, or other items] to tell a story about [your story].</p>
+<p>Here is my [contingency table or frequency table]: [paste your table with its totals]. Here are my probabilities, with my work: [paste them]. Here is my draft: [paste your paragraph].</p>
+<p>Do three things. First, check that each probability uses the correct total from my table. If one looks wrong, tell me which one and give me a hint, but do not give me the answer. Second, find any sentence in my draft that says something different from what the probability means. Pay close attention to the words &ldquo;and,&rdquo; &ldquo;or,&rdquo; and &ldquo;given.&rdquo; Third, ask me one question that would make my story stronger.</p>
+<p style="margin-bottom: 0;">Use only the numbers in my table. Do not rewrite my paragraph.</p>
+</div>
+
+<p><strong>Why this prompt works:</strong> It tells the tool exactly where mistakes happen in probability: the total and the wording. It also asks for hints, so you still do the thinking.</p>
+
+<h3 style="color: #1F3B5C; margin-bottom: 8px;">Step 5: You Make the Final Call</h3>
+<p style="margin-top: 0;">GenAI makes counting and probability mistakes. Close the tool and check each comment against your own table. Keep what is right and reject what isn&rsquo;t. Then revise your paragraph in your own words.</p>
+
+<h3 style="color: #1F3B5C; margin-bottom: 8px;">Step 6: Submit Your Work</h3>
+<p style="margin-top: 0;">Submit one document in LEO with your table, including totals, and these completed tables.</p>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+  <tr style="background-color: #1F3B5C; color: #FFFFFF;">
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;"></th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Probability in Words</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Work</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Answer</th>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">1</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">2</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">3</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">4</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">5</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+  </tr>
+</table>
+<table style="border-collapse: collapse; width: 100%; margin-bottom: 16px;">
+  <tr style="background-color: #1F3B5C; color: #FFFFFF;">
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">Part</th>
+    <th scope="col" style="padding: 10px 12px; border: 1px solid #1F3B5C; text-align: left;">My Answer</th>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">My final paragraph</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+  </tr>
+  <tr style="background-color: #F7F7F7;">
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">GenAI tool I used</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+  </tr>
+  <tr>
+    <th scope="row" style="padding: 10px 12px; border: 1px solid #CCCCCC; text-align: left;">One comment I kept or rejected, and how my table helped me decide</th>
+    <td style="padding: 10px 12px; border: 1px solid #CCCCCC;">&nbsp;</td>
+  </tr>
+</table>
+
+<p>Questions? Email me.</p>
+
+</div>
+
+</body>
+</html>
