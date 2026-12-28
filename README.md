@@ -6,6 +6,7 @@ An introductory statistics course where students learn by telling a story with d
 
 - `index.html`: the home page, organized by week
 - `weeks/`: one page for each week, 1 to 7
+- `lectures/`: interactive slide lectures
 - `data-labs/`: in-class group labs
 - `projects/`: weekly project pages
 - `simulators/`: interactive HTML/JS tools

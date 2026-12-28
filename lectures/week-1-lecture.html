@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Week 1 statistics lecture</title>
+<meta name="claude:search" content="An interactive slide lecture for the first week of a statistics course. The class sorts data types, draws samples, builds a frequency table, counts ramen sales to make a dot plot, builds a histogram, and graphs its own reaction times. White slides with navy and amber and a break timer. Also a statistics slide deck, lesson or class presentation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#1f3b5c;--amb:#e8a33d;--ink:#1c2733;--sky:#e8eef5;--line:#b9c6d4;--blue:#1f5c99;--ok:#dff0e3;--no:#fbe5e0;--red:#b3392a}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(15px,min(1.72vw,3vh),36px);height:100%}
+body{margin:0;height:100%;background:#fff;color:var(--ink);font:1rem/1.4 Barlow,Arial,sans-serif;overflow:hidden}
+h1,h2,h3,p,ul{margin:0}h1{font-size:3.1rem;line-height:1.05}h2{font-size:1.95rem;line-height:1.1;color:var(--navy);padding-bottom:.35rem;border-bottom:.16rem solid var(--amb);margin-bottom:.8rem}h3{font-size:1.2rem;color:var(--navy)}
+p+p,ul+p,p+ul{margin-top:.6rem}ul{padding-left:1.3rem}li+li{margin-top:.25rem}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:.35rem .9rem;border:2px solid var(--navy);border-radius:.35rem;background:#fff;color:var(--navy);font-weight:600}
+button:hover{background:var(--sky)}button:disabled{opacity:.45;cursor:default}
+.go{background:var(--navy);color:#fff}.go:hover{background:var(--blue)}
+:focus-visible{outline:4px solid #1b6fe0;outline-offset:2px}
+input[type=text],input[type=number],textarea{min-height:44px;padding:.3rem .5rem;border:2px solid #6b7f94;border-radius:.3rem;background:#fff}
+input[type=range]{width:100%;height:44px;accent-color:var(--navy)}
+main{position:absolute;inset:0 0 3rem 0}
+.s{position:absolute;inset:0;overflow:auto;padding:1.4rem 2.4rem 1rem;display:none;flex-direction:column}
+.s.on{display:flex}.fill{flex:1;min-height:0}
+.dark{background:var(--navy);color:#fff}.dark h2,.dark h3{color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.two.w{grid-template-columns:1.5fr 1fr}.two.n{grid-template-columns:1fr 1.5fr}
+.cue{font-size:.8rem;font-weight:600;color:var(--blue);margin:0 0 .5rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.big{font-size:1.35rem;line-height:1.3}.hide{visibility:hidden}[hidden]{display:none!important}
+.box{background:var(--sky);border-radius:.5rem;padding:.8rem 1rem}
+.say{background:#fdf1dc;border-radius:.5rem;padding:.7rem 1rem;margin-top:.8rem}
+svg{display:block;max-width:100%}svg text{font-family:Barlow,Arial,sans-serif;fill:var(--ink)}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:.3rem .6rem;text-align:center}th{background:var(--navy);color:#fff}
+/* bar */
+#bar{position:fixed;inset:auto 0 0 0;height:3rem;display:flex;align-items:center;gap:.8rem;padding:0 1rem;background:var(--sky);z-index:5;font-size:.85rem}
+#bar button{padding:.1rem .8rem;min-height:2.3rem}#sec{font-weight:600;color:var(--navy);white-space:nowrap}
+#prog{flex:1;height:.4rem;background:#c9d5e2;border-radius:1rem;overflow:hidden}#prog i{display:block;height:100%;background:var(--amb)}
+#notes{position:fixed;inset:auto 0 3rem 0;max-height:42%;overflow:auto;background:#fff7e6;border-top:.2rem solid var(--amb);padding:.8rem 2.4rem;z-index:4;font-size:.95rem}
+aside{display:none}
+/* quiz */
+.quiz{display:flex;flex-direction:column;gap:.9rem}
+.quiz .q{font-size:1.7rem;font-weight:600;line-height:1.2;min-height:4rem;display:flex;align-items:center}
+.quiz .o button{font-size:1.15rem;padding:.6rem 1.2rem}.quiz .o .yes{background:#2c7a4b;border-color:#2c7a4b;color:#fff;opacity:1}.quiz .o .x{text-decoration:line-through;opacity:.5}
+.quiz .r{min-height:3.6rem;padding:.6rem 1rem;border-radius:.4rem}.quiz .r.y{background:var(--ok)}.quiz .r.n{background:var(--no)}
+.dots{display:flex;gap:.35rem}.dots i{width:.8rem;height:.8rem;border-radius:50%;background:#c9d5e2}.dots i.d{background:var(--navy)}.dots i.a{background:var(--amb)}
+th,td:first-child{white-space:nowrap}
+.quiz.fill{justify-content:center;gap:1.3rem;padding-bottom:1.5rem}.quiz.fill .q{font-size:2.5rem;min-height:0}.quiz.fill .o button{font-size:1.5rem;padding:.8rem 1.6rem}.quiz.fill .r{font-size:1.25rem;min-height:4.4rem}
+.quiz.pic{display:grid;grid-template-columns:1fr 1.1fr;grid-template-rows:auto auto auto auto;align-content:center;column-gap:2rem}.quiz.pic .g{grid-row:1/5;align-self:center}.quiz.pic .q{font-size:1.9rem}.quiz.pic .o button{font-size:1.2rem;padding:.6rem 1.1rem}
+@media(max-width:760px){th,td{padding:.25rem .3rem;font-size:.85rem}th{white-space:normal}.quiz.pic{display:flex}.quiz.fill .q{font-size:1.6rem}.two,.two.w,.two.n{grid-template-columns:1fr;gap:1rem}.s{padding:1rem 1rem}h1{font-size:2.3rem}#sec{display:none}#notes{padding:.8rem 1rem}.fill{flex:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="s dark" data-m="1" data-s="Opening">
+ <div class="two n fill" style="align-items:center">
+  <div><h1>The language of statistics and graphs</h1><p class="big" style="margin-top:1rem">Week 1</p><p class="big">Every data set has a story in it. Tonight you learn to name it, collect it, and draw it.</p></div>
+  <div id="art"></div>
+ </div>
+</section>
+
+<section class="s" data-m="2" data-s="Opening">
+ <h2>Tonight</h2>
+ <div id="plan"></div>
+ <div class="two" style="margin-top:1.2rem"><div><h3>Before the break</h3><ul><li>Tell a population from a sample</li><li>Name any kind of data</li><li>Choose a sample you can trust</li></ul></div><div><h3>After the break</h3><ul><li>Build a frequency table</li><li>Draw a dot plot, a stem-and-leaf plot, and a histogram</li><li>Graph your own reaction times</li></ul></div></div>
+</section>
+
+<section class="s" data-m="4" data-s="Opening">
+ <h2>Guess first: how many bowls will this ramen shop sell?</h2>
+ <div class="two w fill"><div><p class="big">A small ramen shop opens for lunch. The owner must decide how much to prepare. How many bowls will it sell today?</p><div class="row" style="margin:1rem 0"><input type="number" id="gv" min="0" max="150" style="width:7rem" aria-label="Your guess in bowls"><button class="go" id="ga">Add guess</button><button id="gc">Clear</button></div><div id="gl"></div></div>
+ <div class="box"><h3>Talk about it</h3><ul><li>Why are the guesses so different?</li><li>What would you need to know to guess better?</li><li>Would one day of data be enough?</li></ul></div></div>
+</section>
+
+<section class="s" data-m="5" data-s="What statistics is">
+ <h2>Statistics turns data into decisions</h2><p class="cue">Cornell notes, Chapter 1: What are Statistics?</p>
+ <div class="two n fill"><div><p><strong>Statistics</strong> is the science of collecting, organizing, summarizing, and analyzing data to draw conclusions.</p><div class="box" style="margin-top:.8rem"><h3>Descriptive</h3><p>Describes the data you have.</p></div><div class="box" style="margin-top:.6rem"><h3>Inferential</h3><p>Uses a sample to draw a conclusion about a population.</p></div></div><div id="z1"></div></div>
+</section>
+
+<section class="s" data-m="8" data-s="Population and sample">
+ <h2>You rarely get to ask everyone</h2><p class="cue">Cornell notes, Chapter 1: Population vs Sample, Parameter vs Statistic</p>
+ <div class="two fill"><div id="pop"></div><div>
+ <p><strong>Population:</strong> all 400 people on a small base.<br><strong>Question:</strong> what percent drink coffee every day?</p>
+ <div class="row" style="margin-top:.7rem"><span>Size</span><button data-n="10" class="pn go">10</button><button data-n="25" class="pn">25</button><button data-n="100" class="pn">100</button><button id="pr">Show population</button></div>
+ <div class="row" style="margin-top:.5rem"><button class="go" id="pd">Draw a sample</button><button id="p20">Draw 20</button><button id="px">Clear</button></div>
+ <p id="pt" class="big" style="margin-top:.7rem" role="status">Draw your first sample.</p><div id="ps"></div></div></div>
+</section>
+
+<section class="s" data-m="3" data-s="Population and sample">
+ <h2>Parameter or statistic?</h2><p class="big" style="margin-bottom:.8rem"><strong>P</strong>arameter describes a <strong>p</strong>opulation. <strong>S</strong>tatistic describes a <strong>s</strong>ample.</p><div id="z2" class="fill"></div>
+</section>
+
+<section class="s" data-m="3" data-s="Kinds of data">
+ <h2>The kind of data decides the graph</h2><p class="cue">Cornell notes, Chapter 1: Types of Data, Discrete vs Continuous</p>
+ <div class="two fill" style="align-content:start"><div class="box"><h3>Categorical (qualitative)</h3><p>Names or labels. An average makes no sense.</p><div class="two" style="gap:.8rem;margin-top:.7rem"><div style="background:#fff;border-radius:.4rem;padding:.7rem"><h3>Nominal</h3><p>Names only. No order.</p><p>Blood type</p></div><div style="background:#fff;border-radius:.4rem;padding:.7rem"><h3>Ordinal</h3><p>Names with an order.</p><p>Coffee size: S, M, L</p></div></div></div>
+ <div class="box"><h3>Quantitative</h3><p>Counts or measurements. An average makes sense.</p><div class="two" style="gap:.8rem;margin-top:.7rem"><div style="background:#fff;border-radius:.4rem;padding:.7rem"><h3>Discrete</h3><p>You count it.</p><p>Brothers and sisters you have</p></div><div style="background:#fff;border-radius:.4rem;padding:.7rem"><h3>Continuous</h3><p>You measure it.</p><p>Minutes to get here</p></div></div></div></div>
+ <p class="say big">Digits do not make data quantitative. Would the average jersey number tell you anything?</p>
+</section>
+
+<section class="s" data-m="6" data-s="Kinds of data">
+ <h2>Sort it: categorical, discrete, or continuous?</h2><div id="z3" class="fill"></div>
+</section>
+
+<section class="s" data-m="4" data-s="Levels of measurement">
+ <h2>Climb the ladder of measurement</h2><p class="cue">Cornell notes, Chapter 1: Levels of Measurement</p>
+ <div class="row" id="lb" style="margin-bottom:.8rem"></div><div id="lt" class="fill"></div>
+</section>
+
+<section class="s" data-m="5" data-s="Levels of measurement">
+ <h2>Which level is it?</h2><div id="z4" class="fill"></div>
+</section>
+
+<section class="s" data-m="7" data-s="Collecting data">
+ <h2>Five ways to choose 20 people out of 120</h2><p class="cue">Cornell notes, Chapter 1: Sampling Methods</p>
+ <div class="two n fill"><div id="smp"></div><div><div class="row" id="smb"></div><div id="smt" class="box big" style="margin-top:1rem" role="status">Choose a method. Press it again to draw a new sample.</div><p class="say">Four of these use chance. One does not. Which one, and why does that matter?</p></div></div>
+</section>
+
+<section class="s" data-m="4" data-s="Collecting data">
+ <h2>Name the sampling method</h2><div id="z5" class="fill"></div>
+</section>
+
+<section class="s" data-m="4" data-s="Collecting data">
+ <h2>Online reviews: who takes the time to answer?</h2><p class="cue">Cornell notes, Chapter 1: Bias in Sampling</p>
+ <div class="two w fill"><div id="bias"></div><div><p>A restaurant had 300 customers. 80% were happy.</p><div class="row" style="margin:.8rem 0"><button id="b1">Post a review form</button><button id="b2">Call 25 at random</button></div><p id="bt" class="big" role="status">Which method will get closer to 80%?</p><p style="font-size:.8rem;margin-top:.6rem">Made-up data. It assumes unhappy customers are ten times as likely to post.</p></div></div>
+ <p class="say"><strong>Voluntary response bias:</strong> the people who choose to answer are not like the people who stay quiet. A bigger sample does not fix it.</p>
+</section>
+
+<section class="s" data-m="4" data-s="Collecting data">
+ <h2>Did you watch, or did you change something?</h2><p class="cue">Cornell notes, Chapter 1: Data Collection Methods</p>
+ <div class="two n fill"><div><div class="box"><h3>Observational study</h3><p>You watch and record. You change nothing.</p></div><div class="box" style="margin-top:.7rem"><h3>Experiment</h3><p>You apply a treatment and see what happens.</p></div><p class="say">Random assignment in an experiment is what lets you claim cause.</p></div><div id="z6"></div></div>
+</section>
+
+<section class="s dark" data-m="10" data-s="Break">
+ <div class="fill" style="display:grid;place-content:center;text-align:center;gap:1rem"><h1>Break</h1><div id="bk" style="font-size:7rem;font-weight:700;line-height:1;font-variant-numeric:tabular-nums" role="timer">10:00</div><div class="row" style="justify-content:center"><button id="bs">Start the timer</button><button id="br">Reset</button></div><p class="big">Next: 30 shoppers, 20 days of ramen, and your own reflexes.</p></div>
+</section>
+
+<section class="s" data-m="5" data-s="Frequency tables">
+ <h2>How often do 30 students stop at a convenience store?</h2><p class="cue">Cornell notes, Chapter 2: What is a Frequency Table?</p>
+ <div class="two fill"><div><p>Visits yesterday for 30 students. Tap each number to count it.</p><div id="tn" style="display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;margin:.7rem 0"></div><div class="row"><button id="ta">Count the rest</button><button id="tr">Start over</button></div></div><div id="tt"></div></div>
+</section>
+
+<section class="s" data-m="6" data-s="Frequency tables">
+ <h2>Finish the table</h2><p class="cue">Cornell notes, Chapter 2: Relative Frequency, Cumulative Frequency</p>
+ <div class="two w fill"><div id="rf"></div><div><div class="box"><h3>Relative frequency</h3><p>frequency ÷ total. Write it as a percent.</p><p>12 ÷ 30 = 0.40 = 40%</p></div><div class="box" style="margin-top:.7rem"><h3>Cumulative frequency</h3><p>A running total. Add each row to the ones above it.</p></div><div class="row" style="margin-top:.8rem"><button class="go" id="rc">Check</button><button id="rs">Show answers</button></div><p id="rm" role="status" style="margin-top:.5rem"></p></div></div>
+</section>
+
+<section class="s" data-m="3" data-s="Frequency tables">
+ <h2>What story does the table tell?</h2><div class="two fill"><div id="z7"></div><table id="tf" style="align-self:start"></table></div>
+</section>
+
+<section class="s" data-m="5" data-s="Dot plots and stem plots">
+ <h2>Twenty days of ramen make a dot plot</h2>
+ <div class="two n fill"><div id="gy"></div><div style="display:flex;flex-direction:column"><div id="dp"></div><div class="row" style="margin-top:.6rem"><button class="go" id="e1">Next day</button><button id="eall">Run the rest</button><button id="er">Start over</button><span id="em" class="big" role="status"></span></div><p class="say">One dot is one day of lunch sales. Look back at your guess. Would you change it?</p><p style="font-size:.8rem;margin-top:.5rem">Made-up data</p></div></div>
+</section>
+
+<section class="s" data-m="5" data-s="Dot plots and stem plots">
+ <h2>A stem-and-leaf plot keeps every number</h2>
+ <div class="two fill"><div><p class="big">Split each number of bowls. The tens digit is the <strong>stem</strong>. The ones digit is the <strong>leaf</strong>.</p><p id="sn" style="font-size:4rem;font-weight:700;color:var(--navy);line-height:1.2" aria-live="polite"></p><p id="sm" role="status">Tap the stem where this number belongs.</p><div class="row" style="margin-top:.6rem"><button id="sa">Fill the rest</button><button id="sr">Start over</button></div><p class="say">Turn your head to the left. What do you see?</p></div><div id="sl"></div></div>
+</section>
+
+<section class="s" data-m="4" data-s="Histograms">
+ <h2>Group the days into classes</h2><p class="cue">Cornell notes, Chapter 2: Class Intervals and Boundaries</p>
+ <div class="two w fill"><div id="ct"></div><div><div class="row" id="cb"></div><p id="cx" class="box big" style="margin-top:.9rem" role="status">Tap a term to find it in the table.</p></div></div>
+</section>
+
+<section class="s" data-m="6" data-s="Histograms">
+ <h2>Build the histogram</h2><p class="cue">Cornell notes, Chapter 2: Constructing Histograms</p>
+ <div class="two w fill"><div id="hb"></div><div><table id="ht"></table><div class="row" style="margin-top:.7rem"><button class="go" id="hc">Check</button><button id="hr">Clear</button></div><p id="hm" role="status" style="margin-top:.5rem">Tap a square to set the height of that bar.</p></div></div>
+</section>
+
+<section class="s" data-m="4" data-s="Histograms">
+ <h2>Same data, different class width</h2>
+ <div class="two w fill"><div id="bw"></div><div><label for="bws"><strong>Class width: <span id="bwv"></span> bowls</strong></label><input type="range" id="bws" min="0" max="5" step="1" value="5"><p id="bwt" class="big" role="status"></p><p class="say">No data changed. Only the classes changed. Which graph tells the truest story?</p></div></div>
+</section>
+
+<section class="s" data-m="4" data-s="Histograms">
+ <h2>Every shape has a story</h2><p class="cue">Cornell notes, Chapter 2: Histogram Shapes</p><div id="z8" class="fill"></div>
+</section>
+
+<section class="s" data-m="3" data-s="Choosing a graph">
+ <h2>Pick the right graph</h2><div id="z9" class="fill"></div>
+</section>
+
+<section class="s" data-m="3" data-s="Choosing a graph">
+ <h2>A true graph can still fool you</h2>
+ <div class="two w fill"><div id="lie"></div><div><p>58% liked the old menu. 62% like the new one. Both numbers are right.</p><label for="lis" style="display:block;margin-top:.8rem"><strong>Start the axis at <span id="liv">0</span>%</strong></label><input type="range" id="lis" min="0" max="57" value="0"><p id="lit" class="big" role="status"></p><p class="say">Check where the axis starts before you believe a bar chart.</p></div></div>
+</section>
+
+<section class="s" data-m="5" data-s="Your own data">
+ <h2>Now you are the data: how fast are you?</h2>
+ <div class="two w fill"><button id="rx" style="min-height:13rem;height:100%;font-size:2rem;touch-action:manipulation">Tap here to start</button><div><p>Open this slide on your own laptop. Wait for the box to turn amber, then tap it fast. Do it five times.</p><p id="rl" class="big" style="margin-top:.8rem;font-weight:700" role="status">No times yet</p><div class="row" style="margin-top:.7rem"><button id="rz">Start over</button><button class="go" id="ru">Add my times to the class data</button></div><p class="box" style="margin-top:.9rem">Reaction time in milliseconds. What type of data is it? Which level?</p></div></div>
+</section>
+
+<section class="s" data-m="5" data-s="Your own data">
+ <h2>Graph the class</h2>
+ <div class="two w fill"><div id="ch"></div><div><label for="cd"><strong>Class data</strong> (separate with spaces or commas)</label><textarea id="cd" rows="3" style="width:100%"></textarea><div class="row" style="margin:.4rem 0"><label for="cl">Label</label><input type="text" id="cl" value="Reaction time (ms)" style="flex:1"></div><label for="cw">Class width: <strong id="cwv"></strong></label><input type="range" id="cw" min="0" max="5" value="3"><div class="row"><button id="ce">Use example data</button><button id="cc">Clear</button><button id="cy">Copy for Statdisk</button></div><p id="cm" role="status" style="margin-top:.4rem"></p></div></div>
+</section>
+
+<section class="s dark" data-m="1" data-s="Wrap-up">
+ <h2>Tell the story of your graph</h2>
+ <div class="fill" style="display:grid;align-content:center;gap:1.4rem"><p style="font-size:1.5rem">Finish this sentence in the summary section of your Cornell notes:</p><p style="font-size:2.4rem;font-weight:600;line-height:1.35">“Most of our reaction times were between ___ and ___ milliseconds. The shape is ___ because ___.”</p></div>
+</section>
+
+<section class="s" data-m="1" data-s="Wrap-up">
+ <h2>You finished the lecture. Get your certificate.</h2>
+ <div class="two n fill"><div><label for="cn"><strong>Your name</strong></label><input type="text" id="cn" maxlength="60" autocomplete="off" style="width:100%;margin-top:.3rem"><div class="row" style="margin-top:.8rem"><button class="go" id="cpdf">Download PDF</button><button id="cpng">Save as a picture</button></div><p id="cst" role="status" style="margin-top:.6rem">Type your name as you want it to appear.</p><p class="say big">Next: The Data Lab. Close your laptop and listen for the instructions.</p></div><div style="display:grid;place-items:center"><canvas id="cv" width="1650" height="1275" role="img" aria-label="Preview of your certificate" style="max-width:100%;max-height:min(100%,72vh);border:1px solid #b9c6d4"></canvas></div></div>
+</section>
+</main>
+
+<nav id="bar" aria-label="Slides"><button id="pv" aria-label="Previous slide">Back</button><button id="nx" class="go" aria-label="Next slide">Next</button><span id="sec"></span><div id="prog"><i></i></div><span id="cnt"></span><button id="fs">Full screen</button></nav>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const VIS=[0,4,0,1,1,1,0,0,0,2,0,1,1,3,1,0,1,1,1,1,0,2,0,0,2,0,1,2,3,0],TF=[12,11,4,2,1],TC=[12,23,27,29,30];
+const RAM=[65,58,50,37,69,64,50,66,73,90,60,55,80,75,50,70,81,40,41,70],GF=[1,2,5,5,4,2,1],GC=['30–39','40–49','50–59','60–69','70–79','80–89','90–99'];
+
+/* ---------- slides ---------- */
+const S=$$('.s');let cur=0,t=0;S.forEach(s=>{s.at=t;t+=+s.dataset.m});
+const show=i=>{cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));const s=S[cur];
+ $('#sec').textContent=s.dataset.s;$('#cnt').textContent=`${cur+1} of ${S.length}`;$('#prog i').style.width=(s.at+ +s.dataset.m)/t*100+'%';
+ $('#pv').disabled=!cur;$('#nx').disabled=cur===S.length-1;try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}};
+$('#pv').onclick=()=>show(cur-1);$('#nx').onclick=()=>show(cur+1);
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();show(cur+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}});
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#s(\d+)$/);if(m)show(m[1]-1)});
+
+/* ---------- drawing ---------- */
+const hist=(b,o={})=>{const W=800,H=430,L=70,B=80,T=16,w=(W-L-14)/b.length,mx=o.max||Math.max(4,...b.map(x=>x.n)),st=o.step||Math.max(1,Math.ceil(mx/6)),top=Math.ceil(mx/st)*st,h=H-B-T,g=o.gap||0,ev=Math.ceil(b.length/12);let s='';
+ if(!o.bare)for(let v=0;v<=top;v+=st){const y=T+h-v/top*h;s+=`<line x1="${L}" x2="${W-14}" y1="${y}" y2="${y}" stroke="#d5dee8"/><text x="${L-10}" y="${y+7}" text-anchor="end" font-size="20">${v}${o.pct||''}</text>`}
+ b.forEach((x,i)=>{const bh=x.n/top*h;s+=`<rect x="${L+i*w+g/2}" y="${T+h-bh}" width="${w-g}" height="${bh}" fill="${x.c||'#1f3b5c'}" stroke="#fff" stroke-width="${g?0:1.5}"/>`;if(x.l&&i%ev===0)s+=`<text x="${L+i*w+w/2}" y="${T+h+26}" text-anchor="middle" font-size="${o.fs||19}">${x.l}</text>`});
+ return `<svg viewBox="0 0 ${W} ${H}" style="max-height:100%;width:100%" role="img" aria-label="${o.x||'Histogram'}: ${b.map(x=>x.l+' '+x.n).join(', ')}">${s}<line x1="${L}" x2="${W-14}" y1="${T+h}" y2="${T+h}" stroke="#1c2733" stroke-width="2"/><text x="${(W+L)/2}" y="${H-14}" text-anchor="middle" font-size="${o.bare?30:22}" font-weight="600">${o.x||''}</text>${o.bare?'':`<text transform="translate(18 ${T+h/2}) rotate(-90)" text-anchor="middle" font-size="22" font-weight="600">${o.y||'Frequency'}</text>`}</svg>`};
+const bins=(d,w,lo)=>{const a=lo??Math.floor(Math.min(...d)/w)*w,n=Math.floor((Math.max(...d)-a)/w)+1;return Array.from({length:n},(_,i)=>{const l=a+i*w;return{n:d.filter(x=>x>=l&&x<l+w).length,l:`${l}–${l+w-1}`,lo:l}})};
+
+/* ---------- quiz ---------- */
+const quiz=(id,opts,items)=>{const el=$(id);el.classList.add('quiz');let i=0,first=0,miss=false;
+ const draw=()=>{const q=items[i],o=q.o||opts;miss=false;el.innerHTML=`${q.g||''}<div class="q">${q.q}</div><div class="row o">${o.map((x,j)=>`<button data-j="${j}">${x}</button>`).join('')}</div><div class="r" role="status"></div><div class="row"><div class="dots">${items.map((_,k)=>`<i class="${k<i?'d':k===i?'a':''}"></i>`).join('')}</div><button class="go nq hide">${i<items.length-1?'Next question':'See the score'}</button></div>`;
+  $$('.o button',el).forEach(b=>b.onclick=()=>{const r=$('.r',el);if(+b.dataset.j===q.a){b.classList.add('yes');$$('.o button',el).forEach(x=>x.disabled=true);r.className='r y';r.innerHTML='<strong>Yes.</strong> '+q.w;if(!miss)first++;$('.nq',el).classList.remove('hide')}else{miss=true;b.classList.add('x');b.disabled=true;r.className='r n';r.textContent=q.h||'Not that one. Talk it over and try again.'}});
+  $('.nq',el).onclick=()=>{if(++i<items.length)draw();else{el.innerHTML=`<p class="q">${first} of ${items.length} right on the first try</p><div><button class="again">Play again</button></div>`;$('.again',el).onclick=()=>{i=first=0;draw()}}}};draw()};
+quiz('#z1',['Descriptive','Inferential'],[
+ {q:'The shop sold an average of 62.2 bowls over the last 20 days.',a:0,w:'It describes only the 20 days you have.'},
+ {q:'The shop can expect to sell about 62 bowls on a typical day.',a:1,w:'It uses 20 days to say something about all days.'},
+ {q:'Of 1,000 adults polled, 54% own a pet. So more than half of all adults own a pet.',a:1,w:'The first sentence describes. The word “so” reaches past the sample to all adults.'}]);
+quiz('#z2',['Parameter','Statistic'],[
+ {q:'A poll of 50 students at a school finds that 30% work full time.',a:1,w:'The 50 students are a sample of the school.'},
+ {q:'School records show that the average age of all 640 students is 26.4 years.',a:0,w:'“All 640 students” is the whole population.'},
+ {q:'A store weighs 12 bags of rice from a delivery of 900. The average is 5.02 kg.',a:1,w:'Twelve bags are a sample. The parameter is the average of all 900.'}]);
+quiz('#z3',['Categorical','Discrete','Continuous'],[
+ {q:'Number of text messages you sent today',a:1,w:'You count messages. There is no half message.'},
+ {q:'Jersey number',a:0,w:'It is a label, and the numbers have no order that matters. It is nominal.'},
+ {q:'Minutes to get to class',a:2,w:'You measure time. It can be 12, 12.5, or 12.51 minutes.'},
+ {q:'Coffee size: small, medium, large',a:0,w:'These are categories with an order. That makes them ordinal.'},
+ {q:'Postal code',a:0,w:'Postal codes are labels for places. You would never average them. They are nominal.'},
+ {q:'Pairs of shoes you own',a:1,w:'You count pairs.'},
+ {q:'Liters of gasoline in a car',a:2,w:'You measure volume.'}]);
+quiz('#z4',['Nominal','Ordinal','Interval','Ratio'],[
+ {q:'Favorite ramen: shoyu, miso, shio, or tonkotsu',a:0,w:'Names only. There is no order.'},
+ {q:'Restaurant rating, 1 to 5 stars',a:1,w:'There is order, but the step from 1 to 2 stars may not equal the step from 4 to 5.'},
+ {q:'Kilometers you walked this week',a:3,w:'Zero means you did not walk, and 10 kilometers is twice as far as 5.'},
+ {q:'Year of birth',a:2,w:'You can subtract years. Year 0 does not mean “no time,” so ratios fail.'},
+ {q:'Spice level at a curry shop, 1 to 10',a:1,w:'Level 4 is hotter than level 2. Nobody can say it is exactly twice as hot. The levels are ordered labels.'}]);
+quiz('#z5',['Random','Systematic','Stratified','Cluster','Convenience'],[
+ {q:'A train station surveys every 15th passenger.',a:1,w:'A fixed step: every 15th.'},
+ {q:'You survey your friends at the gym.',a:4,w:'They were easy to reach. That is the only reason they were chosen.'},
+ {q:'A school picks 4 classrooms at random and surveys every student in them.',a:3,w:'Everyone from some groups.'},
+ {q:'A company picks 10 people at random from each department.',a:2,w:'Some from every group.'},
+ {q:'A computer draws 40 names from the full roster. Every group of 40 is equally likely.',a:0,w:'Everyone has the same chance, and so does every group of 40.'}]);
+quiz('#z6',['Observational study','Experiment'],[
+ {q:'You record how many hours students sleep and their test scores.',a:0,w:'You only recorded. Nobody’s sleep was changed.'},
+ {q:'Half the class is randomly assigned to study with music. Everyone takes the same quiz.',a:1,w:'Music is the treatment, and you assigned it.'},
+ {q:'A study finds that coffee drinkers run faster miles. No one was told what to drink.',a:0,w:'So you cannot say coffee caused it. Something else may explain both.'}]);
+quiz('#z7',[],[
+ {q:'What percent of the students went once or not at all?',o:['36.7%','40%','76.7%'],a:2,w:'(12 + 11) ÷ 30 = 23 ÷ 30 = 76.7%.'},
+ {q:'How many students went two or more times?',o:['4','7','27'],a:1,w:'4 + 2 + 1 = 7. You can also take 30 − 23.'}]);
+$('#tf').innerHTML='<tr><th>Visits</th><th>Frequency</th><th>Relative</th><th>Cumulative</th></tr>'+TF.map((f,i)=>`<tr><td>${i}</td><td>${f}</td><td>${(f/.3).toFixed(1)}%</td><td>${TC[i]}</td></tr>`).join('');
+const sh=(a,x)=>`<div class="g">${hist(a.map(n=>({n,l:''})),{bare:1,x})}</div>`;
+$('#z8').classList.add('pic');quiz('#z8',['Uniform','Bell-shaped','Skewed left','Skewed right','Bimodal'],[
+ {g:sh([1,4,9,15,18,15,9,4,1],'Heights of adult women'),q:'Most people are near the middle.',a:1,w:'It is symmetric, with one peak in the center.'},
+ {g:sh([18,15,10,7,4,3,2,1,1],'Home prices'),q:'A few homes cost far more than the rest.',a:3,w:'The long tail points right, toward the expensive homes.'},
+ {g:sh([10,11,9,10,10,9],'Rolls of a fair die'),q:'Every number is about equally likely.',a:0,w:'The bars are close to the same height.'},
+ {g:sh([3,9,14,8,3,2,7,15,11,4],'Customers by time of day'),q:'The restaurant gets a lunch rush and a dinner rush.',a:4,w:'Two peaks. Often that means two groups are mixed together.'},
+ {g:sh([1,1,2,3,5,8,13,17,12],'Age at retirement'),q:'A few people retire much younger than everyone else.',a:2,w:'The long tail points left, toward the early retirements.'}]);
+quiz('#z9',['Bar chart','Histogram','Time-series graph'],[
+ {q:'Favorite convenience store snack of 200 people',a:0,w:'Snacks are categories. Use bars with gaps.'},
+ {q:'Commute times of 500 workers',a:1,w:'Commute time is quantitative. Group it into classes and let the bars touch.'},
+ {q:'Average temperature in Iwakuni for each month of the year',a:2,w:'The data follows time. Connect the points in order.'}]);
+
+/* ---------- art, plan, guesses ---------- */
+const ramen=()=>`<svg viewBox="0 0 520 470" style="width:100%;max-height:78vh" aria-hidden="true"><defs><linearGradient id="artB" x1="0" x2="1"><stop offset="0" stop-color="#d8493a"/><stop offset="1" stop-color="#8f2419"/></linearGradient><radialGradient id="artS" cx=".4" cy=".35"><stop offset="0" stop-color="#f3bf62"/><stop offset="1" stop-color="#c97f2a"/></radialGradient><clipPath id="artC"><ellipse cx="260" cy="205" rx="196" ry="66"/></clipPath></defs>
+<rect width="520" height="470" rx="16" fill="#2d5480"/><rect y="372" width="520" height="98" fill="#8a5a34"/><rect y="372" width="520" height="8" fill="#a97346"/><ellipse cx="275" cy="424" rx="170" ry="20" fill="#5f3b20"/>
+<g fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".55"><path d="M185 118 C160 92 206 74 184 42"/><path d="M262 106 C236 78 286 58 262 22"/><path d="M338 118 C314 92 360 74 338 42"/></g>
+<path d="M44 205 C50 320 130 392 196 402 H324 C390 392 470 320 476 205Z" fill="url(#artB)"/><path d="M60 262 C74 300 92 326 112 346 H408 C428 326 446 300 460 262Z" fill="#fff" opacity=".13"/><path d="M190 400 H330 L320 426 H200Z" fill="#7a1d14"/>
+<ellipse cx="260" cy="205" rx="216" ry="78" fill="#f7efe2"/><ellipse cx="260" cy="205" rx="196" ry="66" fill="url(#artS)"/>
+<g clip-path="url(#artC)"><g fill="none" stroke="#fbe6a6" stroke-width="9" stroke-linecap="round"><path d="M90 236 C150 200 190 262 250 230 S350 262 430 226"/><path d="M84 218 C150 184 200 244 260 212 S360 244 440 208"/><path d="M110 252 C170 222 210 276 270 246 S370 272 420 244"/><path d="M96 200 C150 172 190 222 240 196"/></g>
+<path d="M330 214 L352 96 L436 112 L424 226Z" fill="#21402f"/><path d="M352 96 L436 112 L434 124 L350 108Z" fill="#35604a"/></g>
+<path d="M352 96 L436 112 L428 176 L340 160Z" fill="#21402f"/><path d="M352 96 L436 112 L434.500 124 L350 108Z" fill="#3b6b52"/>
+<g><ellipse cx="164" cy="184" rx="50" ry="34" fill="#fdfaf2"/><ellipse cx="164" cy="184" rx="50" ry="34" fill="none" stroke="#d9b98a" stroke-width="4"/><ellipse cx="166" cy="184" rx="27" ry="19" fill="#f08a1d"/><ellipse cx="160" cy="179" rx="11" ry="6" fill="#ffc067"/></g>
+<g><ellipse cx="268" cy="176" rx="40" ry="26" fill="#fff"/><path d="M268 177 C282 166 292 186 268 190 C240 194 238 160 270 160" fill="none" stroke="#ee7b9d" stroke-width="7" stroke-linecap="round"/></g>
+<g fill="#4fa35c"><ellipse cx="222" cy="226" rx="9" ry="6"/><ellipse cx="246" cy="240" rx="9" ry="6"/><ellipse cx="300" cy="226" rx="9" ry="6"/><ellipse cx="206" cy="246" rx="8" ry="5"/><ellipse cx="320" cy="244" rx="8" ry="5"/></g>
+<g stroke-linecap="round" stroke-width="13"><path d="M300 236 L500 58" stroke="#e8a33d"/><path d="M326 244 L512 92" stroke="#c98528"/></g></svg>`;
+const bowls=n=>`<svg viewBox="0 0 400 430" style="width:100%;max-height:100%" role="img" aria-label="${n} bowls sold"><rect width="400" height="430" rx="14" fill="#fbeed6"/>${Array.from({length:90},(_,i)=>{const x=54+i%10*34,y=390-(i/10|0)*43,on=i<n;return `<g opacity="${on?1:.16}"><path d="M${x-14} ${y} C${x-13} ${y+13} ${x-7} ${y+17} ${x-5} ${y+17} H${x+5} C${x+7} ${y+17} ${x+13} ${y+13} ${x+14} ${y}Z" fill="${on?'#c23a2b':'#8a6a45'}"/><ellipse cx="${x}" cy="${y}" rx="14" ry="5" fill="${on?'#f0b450':'#c9b594'}" stroke="#fff" stroke-width="1.5"/></g>`}).join('')}${[1,3,5,7,9].map(r=>`<text x="30" y="${397-(r-1)*43+6}" text-anchor="end" font-size="17" font-weight="600">${r*10}</text>`).join('')}</svg>`;
+$('#art').innerHTML=ramen();$('#gy').innerHTML=bowls(0);
+$('#plan').innerHTML=`<div style="display:flex;gap:4px;text-align:center;font-weight:600">${[['Words and samples',60,'#1f3b5c','#fff'],['Break',10,'#e8a33d','#1c2733'],['Tables and graphs',60,'#1f5c99','#fff'],['Data Lab',20,'#2c7a4b','#fff']].map(p=>`<div style="flex:${Math.max(p[1],14)};background:${p[2]};color:${p[3]};padding:1.1rem .3rem;border-radius:.3rem">${p[0]}<br>${p[1]} min</div>`).join('')}</div>`;
+let G=[];const gd=()=>{const X=v=>40+Math.min(150,Math.max(0,v))*4.8;let up={};$('#gl').innerHTML=`<svg viewBox="0 60 800 160" style="width:100%">${[0,25,50,75,100,125,150].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="180" y2="190" stroke="#1c2733" stroke-width="2"/><text x="${X(v)}" y="214" text-anchor="middle" font-size="20">${v}</text>`).join('')}<line x1="40" x2="760" y1="180" y2="180" stroke="#1c2733" stroke-width="3"/>${G.map(v=>{const k=Math.round(v/6);up[k]=(up[k]||0)+1;return `<circle cx="${X(v)}" cy="${180-up[k]*26+8}" r="12" fill="#e8a33d" stroke="#1f3b5c" stroke-width="2"/>`}).join('')}</svg><p>${G.length?'Guesses: '+G.join(', ')+' bowls':'No guesses yet'}</p>`};
+const ga=()=>{const v=parseFloat($('#gv').value);if(isFinite(v)&&v>=0){G.push(v);$('#gv').value='';gd()}$('#gv').focus()};$('#ga').onclick=ga;$('#gv').onkeydown=e=>{if(e.key==='Enter')ga()};$('#gc').onclick=()=>{G=[];gd()};gd();
+
+/* ---------- population ---------- */
+{const N=400,truth=new Set(shuffle([...Array(N).keys()]).slice(0,248));let n=10,pick=new Set(),rev=false,hist2=[];
+const draw=()=>{$('#pop').innerHTML=`<svg viewBox="0 0 750 480" style="width:100%;max-height:100%" role="img" aria-label="400 people, ${pick.size} in the sample">${Array.from({length:N},(_,i)=>{const s=pick.has(i),c=truth.has(i),k=s||rev;return `<circle cx="${20+i%25*29.5}" cy="${20+Math.floor(i/25)*29.3}" r="${s?12:8}" fill="${k?(c?'#7a4a21':'#7db4de'):'#cfd8e2'}" ${s?'stroke="#e8a33d" stroke-width="5"':''}/>`}).join('')}</svg><p style="font-size:.85rem">Brown: coffee every day. Blue: not every day. Amber ring: in your sample. Gray: not asked. Made-up data.</p>`;
+ const X=v=>30+v*3.4,B=h=>h[1]===100?Math.round(h[0]/3)*3:h[0],c={},pts=hist2.map(h=>{const k=B(h);c[k]=(c[k]||0)+1;return[X(k),c[k],h[1]]}),st=Math.min(10.5,112/Math.max(1,...pts.map(q=>q[1]))),col={10:'#c97f1e',25:'#1f5c99',100:'#1f3b5c'};
+ const sizes=[...new Set(hist2.map(h=>h[1]))],v=hist2.map(h=>h[0]);
+ $('#ps').innerHTML=`<svg viewBox="0 0 400 166" style="width:100%" role="img" aria-label="Dot plot of ${hist2.length} sample percents"><line x1="30" x2="370" y1="140" y2="140" stroke="#1c2733" stroke-width="2"/>${[0,25,50,75,100].map(v=>`<text x="${X(v)}" y="160" text-anchor="middle" font-size="15">${v}%</text>`).join('')}${pts.map(q=>`<circle cx="${q[0]}" cy="${140-st*(q[1]-.5)-1}" r="${Math.min(5,Math.max(2.5,st/2))}" fill="${col[q[2]]}"/>`).join('')}${rev?`<line x1="${X(62)}" x2="${X(62)}" y1="6" y2="140" stroke="#b3392a" stroke-width="2.5"/><text x="${X(62)+6}" y="16" font-size="14">parameter 62%</text>`:''}</svg><p style="font-size:.9rem">${hist2.length?`<strong>${hist2.length} sample${hist2.length>1?'s':''}${sizes.length===1?' of '+sizes[0]:''}.</strong> Lowest ${Math.min(...v)}%, highest ${Math.max(...v)}%.`:'Each dot will be one sample.'}</p>`};
+$$('.pn').forEach(b=>b.onclick=()=>{n=+b.dataset.n;$$('.pn').forEach(x=>x.classList.toggle('go',x===b))});
+const one=()=>{pick=new Set(shuffle([...Array(N).keys()]).slice(0,n));const y=[...pick].filter(i=>truth.has(i)).length,p=Math.round(y/n*100);hist2.push([p,n]);$('#pt').innerHTML=`Statistic: ${y} of ${n} = <strong>${p}%</strong>`};
+$('#pd').onclick=()=>{one();draw()};$('#p20').onclick=()=>{for(let i=0;i<20;i++)one();draw()};
+$('#px').onclick=()=>{hist2=[];pick=new Set();$('#pt').textContent='Cleared. Choose a sample size and draw.';draw()};
+$('#pr').onclick=()=>{rev=!rev;$('#pr').textContent=rev?'Hide population':'Show population';draw()};draw()}
+
+/* ---------- levels ---------- */
+{const V=[['Phone brand',0,['Apple is not Samsung','','','']],['Race finish: 1st, 2nd, 3rd',1,['1st is not 2nd','1st beats 2nd','','']],['Temperature in °C',2,['10° is not 20°','20° is warmer than 10°','20° is 10 degrees warmer','']],['Price of lunch in yen',3,['¥500 is not ¥1,000','¥1,000 is more than ¥500','¥1,000 is ¥500 more','¥1,000 is twice ¥500, and ¥0 means free']]],
+R=[['Nominal','Can you tell values apart?'],['Ordinal','Can you put them in order?'],['Interval','Are the differences meaningful?'],['Ratio','Does zero mean none?']];
+const no=['','No. No brand comes first.','No. The gap from 1st to 2nd can be a second or an hour.','No. 0°C is still a temperature.'];
+const d=k=>{$('#lb').innerHTML=V.map((v,i)=>`<button data-k="${i}" class="${i===k?'go':''}">${v[0]}</button>`).join('');$$('#lb button').forEach(b=>b.onclick=()=>d(+b.dataset.k));
+ $('#lt').innerHTML=R.map((r,i)=>({r,i})).reverse().map(({r,i})=>{const y=i<=V[k][1],stop=i===V[k][1]+1;return `<div style="display:grid;grid-template-columns:9rem 1fr 1.3fr;gap:1rem;align-items:center;margin:.4rem 0 0 ${i*2.2}rem;padding:.75rem 1rem;border-radius:.4rem;background:${i===V[k][1]?'#1f3b5c':y?'#cddceb':'#f0f2f5'};color:${i===V[k][1]?'#fff':y?'#1c2733':'#5b6673'}"><strong style="font-size:1.25rem">${r[0]}</strong><span>${r[1]}</span><span>${y?'Yes. '+V[k][2][i]+'.':stop?no[i]:''}</span></div>`}).join('')};d(0)}
+
+/* ---------- sampling ---------- */
+{let sel=new Set();const M=[['Random','Write every seat number on a card. Mix them and draw 20. Every group of 20 has the same chance.',()=>shuffle([...Array(120).keys()]).slice(0,20)],['Systematic','Pick a random start, then take every 6th seat.',()=>{const s=rnd(6);return Array.from({length:20},(_,i)=>s+i*6)}],['Stratified','Split the theater into 4 sections. Pick 5 at random from each section.',()=>[0,1,2,3].flatMap(b=>shuffle([...Array(30).keys()]).slice(0,5).map(x=>x+b*30))],['Cluster','Pick 2 rows at random. Take everyone in those rows.',()=>shuffle([...Array(12).keys()]).slice(0,2).flatMap(r=>Array.from({length:10},(_,c)=>r*10+c))],['Convenience','Ask the 20 people closest to you. You are at the door, bottom left.',()=>[...Array(120).keys()].sort((a,b)=>Math.hypot(a%10,11-(a/10|0))-Math.hypot(b%10,11-(b/10|0))).slice(0,20)]];
+const bc=['#dbe7f3','#f7e6c8','#dff0e3','#eadff0'];const d=k=>{$('#smp').innerHTML=`<svg viewBox="0 0 440 500" style="width:100%;max-height:100%" role="img" aria-label="120 seats, 20 chosen">${k===2?bc.map((c,i)=>`<rect x="6" y="${8+i*120}" width="428" height="114" rx="8" fill="${c}"/>`).join(''):''}${[...Array(120).keys()].map(i=>`<rect x="${20+i%10*41}" y="${15+(i/10|0)*40}" width="27" height="24" rx="6" fill="${sel.has(i)?'#e8a33d':'#8fa1b5'}" stroke="${sel.has(i)?'#1f3b5c':'none'}" stroke-width="3"/>`).join('')}${k===4?'<text x="20" y="497" font-size="18" font-weight="700">You</text>':''}</svg>`};
+$('#smb').innerHTML=M.map((m,i)=>`<button data-k="${i}">${m[0]}</button>`).join('');$$('#smb button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;sel=new Set(M[k][2]());$$('#smb button').forEach(x=>x.classList.toggle('go',x===b));$('#smt').innerHTML=`<strong>${M[k][0]}.</strong> ${M[k][1]}`;d(k)});d(-1)}
+
+/* ---------- bias ---------- */
+{const un=new Set(shuffle([...Array(300).keys()]).slice(0,60)),U=[...un],Hp=[...Array(300).keys()].filter(i=>!un.has(i));const d=s=>{$('#bias').innerHTML=`<svg viewBox="0 0 750 380" style="width:100%;max-height:100%" role="img" aria-label="300 customers">${[...Array(300).keys()].map(i=>{const on=!s||s.has(i);return `<circle cx="${20+i%25*29.5}" cy="${22+(i/25|0)*30}" r="${s&&on?13:10}" fill="${un.has(i)?'#b3392a':'#2c7a4b'}" opacity="${on?1:.13}"/>`}).join('')}</svg><p style="font-size:.85rem">Green: happy. Red: unhappy.</p>`};d();
+$('#b1').onclick=()=>{d(new Set([...shuffle(U).slice(0,18),...shuffle(Hp).slice(0,7)]));$('#bt').innerHTML='25 people posted. 7 were happy. The page says <strong>28%</strong>.'};
+$('#b2').onclick=()=>{const s=shuffle([...Array(300).keys()]).slice(0,25),h=s.filter(i=>!un.has(i)).length;d(new Set(s));$('#bt').innerHTML=`25 people chosen at random. ${h} were happy. That is <strong>${h*4}%</strong>.`}}
+
+/* ---------- break ---------- */
+{let left=600,end=0;const p=()=>{if(end)left=Math.max(0,Math.round((end-Date.now())/1000));$('#bk').textContent=left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'Welcome back';if(!left){end=0;$('#bs').textContent='Start the timer'}};
+$('#bs').onclick=()=>{if(end){p();end=0;$('#bs').textContent='Start the timer'}else{if(!left)left=600;end=Date.now()+left*1000;$('#bs').textContent='Pause'}p()};$('#br').onclick=()=>{end=0;left=600;$('#bs').textContent='Start the timer';p()};setInterval(()=>{if(end)p()},250)}
+
+/* ---------- store visits ---------- */
+{let done=new Set();const d=()=>{const f=[0,0,0,0,0];done.forEach(i=>f[VIS[i]]++);$('#tn').innerHTML=VIS.map((v,i)=>`<button data-i="${i}" aria-label="${v} visits" ${done.has(i)?'disabled':''} style="font-size:1.15rem;padding:.2rem">${v}</button>`).join('');$$('#tn button').forEach(b=>b.onclick=()=>{done.add(+b.dataset.i);d()});
+ $('#tt').innerHTML=`<table class="big"><tr><th>Visits</th><th style="width:55%">Tally</th><th>Frequency</th></tr>${f.map((n,i)=>`<tr><td>${i}</td><td style="text-align:left"><svg viewBox="0 0 300 40" style="height:1.9rem" aria-hidden="true">${Array.from({length:n},(_,k)=>{const g=k/5|0,x=10+g*78+(k%5)*14;return k%5===4?`<line x1="${10+g*78-6}" y1="32" x2="${10+g*78+50}" y2="8" stroke="#b3392a" stroke-width="4"/>`:`<line x1="${x}" x2="${x}" y1="4" y2="36" stroke="#1f3b5c" stroke-width="4"/>`}).join('')}</svg></td><td><strong>${n}</strong></td></tr>`).join('')}<tr><td>Total</td><td></td><td><strong>${done.size}</strong></td></tr></table>`};
+$('#ta').onclick=()=>{VIS.forEach((_,i)=>done.add(i));d()};$('#tr').onclick=()=>{done.clear();d()};d();
+$('#rf').innerHTML=`<table class="big"><tr><th>Visits</th><th>Frequency</th><th>Relative</th><th>Cumulative</th></tr>${TF.map((f,i)=>`<tr><td>${i}</td><td>${f}</td><td>${i?`<span style="white-space:nowrap"><input type="text" inputmode="decimal" id="r${i}" style="width:5rem;min-height:2.3rem;padding:.1rem .4rem" aria-label="Relative frequency for ${i} visits"> %</span>`:'40%'}</td><td>${i?`<input type="text" inputmode="numeric" id="c${i}" style="width:4.5rem;min-height:2.3rem;padding:.1rem .4rem" aria-label="Cumulative frequency for ${i} visits">`:'12'}</td></tr>`).join('')}<tr><td>Total</td><td>30</td><td>100%</td><td></td></tr></table>`;
+const all=[1,2,3,4].flatMap(i=>[['#r'+i,TF[i]/.3,.51],['#c'+i,TC[i],.01]]);
+$('#rc').onclick=()=>{let ok=0,bl=0;all.forEach(([s,v,t])=>{const e=$(s),x=e.value.trim(),g=x!==''&&Math.abs(parseFloat(x)-v)<=t;e.style.background=x===''?'#fff':g?'#dff0e3':'#fbe5e0';ok+=g;bl+=x===''});$('#rm').textContent=ok===8?'All 8 are right. The last cumulative frequency equals the total.':`${ok} of 8 are right.${bl?' '+bl+' still blank.':''}`};
+$('#rs').onclick=()=>{all.forEach(([s,v],k)=>{$(s).value=k%2?v:v.toFixed(1);$(s).style.background='#fff'});$('#rm').textContent='The last cumulative frequency equals the total, 30.'}}
+
+/* ---------- ramen dot plot ---------- */
+{let k=0,busy=0;const d=()=>{const X=v=>30+(v-30)*11.4,c={};$('#dp').innerHTML=`<svg viewBox="0 0 800 230" style="width:100%" role="img" aria-label="Dot plot of ${k} days">${[30,40,50,60,70,80,90].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="170" y2="180" stroke="#1c2733" stroke-width="2"/><text x="${X(v)}" y="202" text-anchor="middle" font-size="20">${v}</text>`).join('')}<line x1="24" x2="776" y1="170" y2="170" stroke="#1c2733" stroke-width="3"/><text x="400" y="226" text-anchor="middle" font-size="20" font-weight="600">Bowls sold at lunch</text>${RAM.slice(0,k).map((v,i)=>{c[v]=(c[v]||0)+1;return `<circle cx="${X(v)}" cy="${170-c[v]*24+10}" r="10" fill="${i===k-1?'#e8a33d':'#1f3b5c'}"/>`}).join('')}</svg>`;$('#e1').disabled=$('#eall').disabled=k>=20||busy};
+const one=()=>{const v=RAM[k++];$('#gy').innerHTML=bowls(v);$('#em').textContent=`Day ${k}: ${v} bowls`;d()};
+$('#e1').onclick=one;$('#eall').onclick=()=>{busy=1;d();const g=()=>{if(k<20&&busy){one();setTimeout(g,420)}else{busy=0;d()}};g()};$('#er').onclick=()=>{busy=0;k=0;$('#em').textContent='';$('#gy').innerHTML=bowls(0);d()};d()}
+
+/* ---------- stem and leaf ---------- */
+{let k=0;const L=()=>{const l={3:[],4:[],5:[],6:[],7:[],8:[],9:[]};RAM.slice(0,k).forEach(v=>l[v/10|0].push(v%10));$('#sn').textContent=k<20?RAM[k]:'Done';if(k>=20){$('#sm').textContent='Key: 3 | 7 means 37 bowls. Leaves are in order.';Object.values(l).forEach(a=>a.sort((x,y)=>x-y))}
+ $('#sl').innerHTML=`<table class="big" style="table-layout:fixed"><tr><th style="width:28%">Stem</th><th>Leaves</th></tr>${Object.keys(l).map(s=>`<tr><td><button data-s="${s}" style="width:100%" aria-label="Stem ${s}" ${k>=20?'disabled style="opacity:1"':''}>${s}</button></td><td style="text-align:left;letter-spacing:.5em;font-weight:600">${l[s].join('')}</td></tr>`).join('')}</table>`;
+ $$('#sl button').forEach(b=>b.onclick=()=>{const v=RAM[k];if(+b.dataset.s===(v/10|0)){k++;$('#sm').textContent=`Yes. ${v} is stem ${v/10|0}, leaf ${v%10}.`}else{$('#sm').textContent=`Look at the tens digit of ${v}.`;return}L()})};
+$('#sa').onclick=()=>{k=20;L()};$('#sr').onclick=()=>{k=0;$('#sm').textContent='Tap the stem where this number belongs.';L()};L()}
+
+/* ---------- class vocabulary ---------- */
+{const T=[['Class','One group of values. This table has 7 classes.'],['Lower class limits','The smallest value that can go in each class: 30, 40, 50, and so on.'],['Upper class limits','The largest value that can go in each class: 39, 49, 59, and so on.'],['Class width','Subtract two lower limits in a row: 40 − 30 = 10. It is not 39 − 30.'],['Class midpoint','Halfway between the limits: (30 + 39) ÷ 2 = 34.5.'],['Class boundaries','The numbers that close the gaps: 29.5, 39.5, 49.5, and so on. Bars meet at the boundaries.'],['Frequency','How many days fall in each class. The total is 20.']];
+const d=k=>{const m=(c)=>c?'background:#e8a33d;font-weight:700':'';$('#cb').innerHTML=T.map((t,i)=>`<button data-k="${i}" class="${i===k?'go':''}">${t[0]}</button>`).join('');$$('#cb button').forEach(b=>b.onclick=()=>{d(+b.dataset.k);$('#cx').innerHTML=`<strong>${T[+b.dataset.k][0]}.</strong> ${T[+b.dataset.k][1]}`});
+ $('#ct').innerHTML=`<table class="big"><tr><th>Bowls sold</th>${k===4?'<th>Midpoint</th>':k===5?'<th>Boundaries</th>':''}<th>Frequency</th></tr>${GF.map((f,i)=>{const lo=30+i*10;return `<tr><td style="${m(k===0)}"><span style="padding:.1rem .4rem;border-radius:.2rem;${m(k===1||(k===3&&i<2))}">${lo}</span> to <span style="padding:.1rem .4rem;border-radius:.2rem;${m(k===2)}">${lo+9}</span></td>${k===4?`<td style="${m(1)}">${lo+4.5}</td>`:k===5?`<td style="${m(1)}">${lo-.5} to ${lo+9.5}</td>`:''}<td style="${m(k===6)}">${f}</td></tr>`}).join('')}</table>`};d(-1)}
+
+/* ---------- build histogram ---------- */
+{let h=[0,0,0,0,0,0,0];$('#ht').innerHTML='<tr><th>Bowls sold</th><th>Frequency</th></tr>'+GC.map((c,i)=>`<tr><td>${c}</td><td>${GF[i]}</td></tr>`).join('');
+$('#hb').innerHTML=`<p style="font-weight:600">Frequency</p><div style="display:grid;grid-template-columns:2rem repeat(7,1fr);align-items:stretch">${[6,5,4,3,2,1].map(r=>`<span style="align-self:start;text-align:right;padding-right:.5rem;transform:translateY(-.7rem)">${r}</span>`+GC.map((c,i)=>`<button data-i="${i}" data-r="${r}" aria-label="${c}: set to ${r}" style="border:1px solid #c9d5e2;border-radius:0;min-height:0;height:min(3.2rem,9.2vh);padding:0"></button>`).join('')).join('')}<span></span>${GC.map(c=>`<span style="text-align:center;border-top:3px solid #1c2733;padding-top:.3rem;font-size:.9rem">${c}</span>`).join('')}</div><p style="text-align:center;font-weight:600;margin-top:.3rem">Bowls sold at lunch</p>`;
+const d=()=>$$('#hb button').forEach(b=>b.style.background=+b.dataset.r<=h[b.dataset.i]?'#1f3b5c':'#fff');
+$$('#hb button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,r=+b.dataset.r;h[i]=h[i]===r?r-1:r;d()});
+$('#hc').onclick=()=>{const n=h.filter((x,i)=>x===GF[i]).length;$('#hm').textContent=n===7?'That is the histogram. One main cluster in the middle, and short on both ends.':`${n} of 7 bars are right.`};$('#hr').onclick=()=>{h.fill(0);d();$('#hm').textContent='Tap a square to set the height of that bar.'}}
+
+/* ---------- bin width ---------- */
+{const W=[2,5,10,15,20,40],M=['Too many classes. Mostly noise.','More detail, but gaps and bumps appear.','A clear shape. On most days the shop sells 50 to 79 bowls.','Fewer classes. The shape is still there, but less of it.','Four classes. The detail is almost gone.','Two classes. The story is hidden.'];
+const d=()=>{const k=+$('#bws').value,w=W[k];$('#bwv').textContent=w;$('#bwt').textContent=M[k];$('#bw').innerHTML=hist(bins(RAM,w,w===40?20:w===2?36:30),{x:'Bowls sold at lunch'})};$('#bws').oninput=d;d()}
+
+/* ---------- axis ---------- */
+{const d=()=>{const a=+$('#lis').value,top=70,H=330,y=v=>20+H*(1-(v-a)/(top-a));$('#liv').textContent=a;const r=(62-a)/(58-a);$('#lit').textContent=a?`The new menu’s bar looks ${r.toFixed(1)} times as tall.`:'The bars look almost the same. They should.';
+$('#lie').innerHTML=`<svg viewBox="0 0 600 420" style="width:100%;max-height:100%" role="img" aria-label="Bar chart. Old menu 58%, new menu 62%, axis starts at ${a}%">${[0,.25,.5,.75,1].map(f=>{const v=a+(top-a)*f;return `<line x1="70" x2="590" y1="${y(v)}" y2="${y(v)}" stroke="#d5dee8"/><text x="62" y="${y(v)+7}" text-anchor="end" font-size="20">${+v.toFixed(1)}%</text>`}).join('')}${[[150,58,'Old menu','#8fa1b5'],[380,62,'New menu','#e8a33d']].map(([x,v,l,c])=>`<rect x="${x}" y="${y(v)}" width="130" height="${20+H-y(v)}" fill="${c}"/><text x="${x+65}" y="${y(v)-8}" text-anchor="middle" font-size="24" font-weight="700">${v}%</text><text x="${x+65}" y="382" text-anchor="middle" font-size="22">${l}</text>`).join('')}<line x1="70" x2="590" y1="350" y2="350" stroke="#1c2733" stroke-width="3"/></svg>`};$('#lis').oninput=d;d()}
+
+/* ---------- reaction time and class data ---------- */
+{const b=$('#rx');let st=0,t0=0,to=0,R=[],added=false;const set=(x,bg,c)=>{b.textContent=x;b.style.background=bg;b.style.color=c};
+const list=()=>$('#rl').textContent=R.length?R.join(', ')+' ms':'No times yet';
+const wait=()=>{st=1;set('Wait for amber','#1f3b5c','#fff');to=setTimeout(()=>{st=2;set('Tap now!','#e8a33d','#1c2733');t0=performance.now()},1200+Math.random()*2600)};
+const hit=()=>{if(st===1){clearTimeout(to);st=0;set('Too soon. Tap to try again.','#fbe5e0','#1c2733')}else if(st===2){R.push(Math.round(performance.now()-t0));st=0;list();set(R.length<5?`${R.at(-1)} ms. Tap for try ${R.length+1}.`:'Done. Read your five times aloud.',R.length<5?'#fff':'#dff0e3','#1c2733')}else if(R.length<5)wait()};
+b.onpointerdown=e=>{e.preventDefault();hit()};b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();hit()}};
+$('#rz').onclick=()=>{clearTimeout(to);st=0;R=[];added=false;list();set('Tap here to start','#fff','#1f3b5c')};
+const D=$('#cd'),K='sts-week1-class-data';try{D.value=localStorage.getItem(K)||''}catch(e){}
+const W=[10,20,25,50,100,200];
+const vals=()=>(D.value.match(/-?\d+(\.\d+)?/g)||[]).map(Number);
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const d=()=>{const v=vals(),w=W[+$('#cw').value];$('#cwv').textContent=w;try{localStorage.setItem(K,D.value)}catch(e){}
+ if(v.length<2){$('#ch').innerHTML='<div class="box big">Type in the times your classmates read aloud. The histogram draws itself.</div>';$('#cm').textContent=v.length+' values';return}
+ const B=bins(v,w);if(B.length>60){$('#ch').innerHTML='<div class="box big">That makes too many classes. Choose a wider class width.</div>'}else $('#ch').innerHTML=hist(B,{x:esc($('#cl').value),fs:B.length>8?15:19});
+ $('#cm').textContent=`${v.length} values, from ${Math.min(...v)} to ${Math.max(...v)}`};
+['cd','cl','cw'].forEach(i=>$('#'+i).oninput=d);
+$('#ce').onclick=()=>{D.value='212 231 238 244 247 251 256 259 263 268 274 279 285 292 301 314 329 352 388 451';d();$('#cm').textContent+='. Made-up example.'};$('#cc').onclick=()=>{D.value='';d()};
+// Statdisk accepts a paste only when it looks like it came from a spreadsheet, so copy a one-column table
+const put=(e,v)=>{e.preventDefault();e.clipboardData.setData('text/plain',v.join('\n'));e.clipboardData.setData('text/html','<table><tbody>'+v.map(x=>`<tr><td>${x}</td></tr>`).join('')+'</tbody></table>')};
+D.addEventListener('copy',e=>{const v=(D.value.slice(D.selectionStart,D.selectionEnd).match(/-?\d+(\.\d+)?/g)||[]);if(v.length>1)put(e,v)});
+$('#cy').onclick=()=>{const v=vals();if(!v.length){$('#cm').textContent='Add some data first.';return}
+ $('#ch').innerHTML=`<div style="display:grid;grid-template-columns:9rem 1fr;gap:1.4rem;height:100%"><div style="overflow:auto;max-height:min(24rem,66vh);border:2px solid #b9c6d4"><table id="sdt"><tbody>${v.map(x=>`<tr><td>${x}</td></tr>`).join('')}</tbody></table></div><div><h3 id="sdh"></h3><ol style="padding-left:1.4rem"><li>Open <a href="https://statdisk.com/" target="_blank" rel="noopener">statdisk.com</a> and close the welcome box.</li><li>Click the first empty cell: row 1, column 1.</li><li>Press <strong>Ctrl + V</strong>. On a Mac, press <strong>Command + V</strong>.</li><li>Choose <strong>Data</strong>, then <strong>Histogram</strong>.</li></ol><p style="margin-top:.8rem"><button id="sdb">Back to the graph</button></p></div></div>`;
+ const g=getSelection(),q=document.createRange();q.selectNodeContents($('#sdt'));g.removeAllRanges();g.addRange(q);
+ const h=e=>put(e,v);document.addEventListener('copy',h);let ok=false;try{ok=document.execCommand('copy')}catch(x){}document.removeEventListener('copy',h);
+ $('#sdh').textContent=ok?`Copied ${v.length} values as one column`:'Press Ctrl + C to copy the highlighted column';
+ $('#sdb').onclick=()=>{g.removeAllRanges();d()}};
+$('#ru').onclick=()=>{if(!R.length){$('#rl').textContent='Take the test first.';return}if(!added){D.value=(D.value.trim()+' '+R.join(' ')).trim();added=true;d()}show(cur+1)};d()}
+
+/* ---------- certificate ---------- */
+{const c=$('#cv'),x=c.getContext('2d'),F='Barlow,Arial,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif';
+const date=()=>new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+const tx=(s,y,px,w,col,X=825,max=1300)=>{let z=px;do{x.font=`${w} ${z}px ${F}`;z-=2}while(x.measureText(s).width>max&&z>24);x.fillStyle=col;x.textAlign='center';x.fillText(s,X,y)};
+const d=()=>{const n=$('#cn').value.trim();x.fillStyle='#fff';x.fillRect(0,0,1650,1275);x.fillStyle='#1f3b5c';x.fillRect(0,0,1650,34);x.fillRect(0,1241,1650,34);x.fillRect(0,0,34,1275);x.fillRect(1616,0,34,1275);x.strokeStyle='#e8a33d';x.lineWidth=6;x.strokeRect(58,58,1534,1159);
+ GF.forEach((f,i)=>{x.fillStyle=i===2||i===3?'#e8a33d':'#1f3b5c';x.fillRect(825-7*21+i*42,218-f*22,39,f*22)});x.fillStyle='#1f3b5c';x.fillRect(660,220,330,5);
+ tx('Certificate of Completion',345,96,700,'#1f3b5c');tx('This certifies that',432,36,400,'#1c2733');
+ tx(n||'Your name',552,92,700,n?'#1f5c99':'#b9c6d4');x.fillStyle='#e8a33d';x.fillRect(375,582,900,5);
+ tx('completed the Week 1 lecture',655,38,400,'#1c2733');tx('The Language of Statistics and Graphs',730,58,700,'#1f3b5c');
+ tx('Populations and samples  •  Types of data  •  Sampling methods',812,33,400,'#1c2733');tx('Frequency tables  •  Dot plots  •  Histograms',862,33,400,'#1c2733');
+ tx(date(),1050,38,600,'#1c2733',450,520);tx('Professor McGinnis',1050,38,600,'#1c2733',1200,520);x.fillStyle='#6b7f94';x.fillRect(220,1070,460,3);x.fillRect(970,1070,460,3);tx('Date',1112,29,400,'#4a5866',450);tx('Instructor',1112,29,400,'#4a5866',1200);tx('Statistics Through Stories',1178,32,600,'#1f3b5c')};
+$('#cn').oninput=()=>{d();$('#cst').textContent=$('#cn').value.trim()?'Your certificate is ready.':'Type your name as you want it to appear.'};d();document.fonts?.ready.then(()=>Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 40px Barlow')))).then(d,()=>{});
+const bytes=s=>Uint8Array.from(s,k=>k.charCodeAt(0));
+const pdf=()=>{const j=bytes(atob(c.toDataURL('image/jpeg',.93).split(',')[1])),parts=[],off=[];let len=0;const add=q=>{const u=typeof q==='string'?bytes(q):q;parts.push(u);len+=u.length};const obj=(k,...q)=>{off[k]=len;add(k+' 0 obj\n');q.forEach(add);add('\nendobj\n')};
+ const draw='q 792 0 0 612 0 0 cm /I Do Q';add('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 792 612]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>');obj(4,`<</Length ${draw.length}>>\nstream\n${draw}\nendstream`);obj(5,`<</Type/XObject/Subtype/Image/Width 1650/Height 1275/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`,j,'\nendstream');
+ const at=len;add('xref\n0 6\n0000000000 65535 f \n'+[1,2,3,4,5].map(k=>String(off[k]).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${at}\n%%EOF`);return new Blob(parts,{type:'application/pdf'})};
+// In the Claude preview a page saves files through its downloads capability; on an ordinary website a download link works
+const dl=window.claude?.use?window.claude.use('downloads').catch(()=>null):null;
+const save=async(kind)=>{const n=$('#cn').value.trim(),m=$('#cst');if(!n){m.textContent='Type your name first.';$('#cn').focus();return}d();
+ const name='Week 1 Certificate '+n.replace(/[^\p{L}\p{N} ._-]/gu,'').trim()+(kind==='pdf'?'.pdf':'.png');
+ const blob=kind==='pdf'?pdf():new Blob([bytes(atob(c.toDataURL('image/png').split(',')[1]))],{type:'image/png'});
+ try{if(dl){const w=await dl;if(!w)throw 0;await w.save({filename:name,data:blob})}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}m.textContent='Saved. Look in your Downloads folder.'}catch(q){m.textContent='The file was not saved. Try again, or take a screenshot of the certificate.'}};
+$('#cpdf').onclick=()=>save('pdf');$('#cpng').onclick=()=>save('png')}
+
+const m=location.hash.match(/^#s(\d+)$/);show(m?m[1]-1:0);
+}
+</script>
+</body>
+</html>
