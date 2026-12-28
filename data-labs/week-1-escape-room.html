@@ -153,9 +153,9 @@ const ROOMS=[
 const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const KEY='sts-week1-escape-3d', calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const blank=()=>({names:['','',''],start:0,end:0,room:0,view:0,done:Array(12).fill(false),miss:Array(12).fill(0),val:Array(12).fill(null),marks:[],word:'',story:''});
-let S=blank(), open=-1, asking=false, W3=null;   // open: -1 none, 0/1 lock, 2 form
-try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.done)S=Object.assign(blank(),x)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let S=blank(), saved=null, open=-1, asking=false, W3=null;   // open: -1 none, 0/1 lock, 2 form
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.done&&x.start)saved=Object.assign(blank(),x)}catch(e){}
+const save=()=>{if(!S.start)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const crew=()=>S.names.map(n=>n.trim()).filter(Boolean);
 const lead=k=>{const c=crew();return c[k%c.length]};
 const andList=a=>a.length<2?a.join(''):a.length===2?a.join(' and '):a.slice(0,-1).join(', ')+', and '+a.at(-1);
@@ -180,8 +180,8 @@ const barDraw=()=>{
 const panelDraw=()=>{
  const p=$('#panel'); let h='';
  if(!S.start){
-  h=`<h2 tabindex="-1">The doors just locked</h2><p>Race night. Your crew is stuck in the pit lane. Six garages stand between you and the exit.</p><p>Each garage has two locks. Open both to raise the door and win a letter. Six letters make the exit word.</p><p>Share one screen. The game picks who leads each lock. The leader reads it aloud and answers only when the whole crew agrees.</p>
-  <form id="sign">${['Crew member 1','Crew member 2','Crew member 3 (leave blank for a crew of two)'].map((l,i)=>`<label class="nm" for="n${i}"><b>${l}</b><input type="text" id="n${i}" data-name="${i}" autocomplete="off" maxlength="24" value="${esc(S.names[i])}"></label>`).join('')}<div class="msg" role="status"></div><button class="go">Start the clock</button></form>`;
+  h=`<h2 tabindex="-1">The doors just locked</h2><p class="lead">Wait for your professor’s instructions before you begin.</p><p>Race night. Your crew is stuck in the pit lane. Six garages stand between you and the exit.</p><p>Each garage has two locks. Open both to raise the door and win a letter. Six letters make the exit word.</p><p>Share one screen. The game picks who leads each lock. The leader reads it aloud and answers only when the whole crew agrees.</p>
+  <form id="sign">${['Crew member 1','Crew member 2','Crew member 3 (leave blank for a crew of two)'].map((l,i)=>`<label class="nm" for="n${i}"><b>${l}</b><input type="text" id="n${i}" data-name="${i}" autocomplete="off" maxlength="24" value="${esc(S.names[i])}"></label>`).join('')}<div class="msg" role="status"></div><button class="go">Start the clock</button></form>${saved?`<div class="lead" style="margin-top:24px"><p>This device has a saved game: ${esc(andList(saved.names.map(n=>n.trim()).filter(Boolean)))}, ${saved.end?'finished':saved.room+' of 6 letters'}. Starting a new game replaces it.</p><button type="button" class="plain" data-act="resume">Open the saved game</button></div>`:''}`;
  }else if(S.view<6){
   const k=S.view*2+open,q=ROOMS[S.view].q[open],v=S.val[k],d=S.done[k],dis=d?'disabled':'';
   h=`<button class="plain x" data-act="close">Back to the room</button><h2 tabindex="-1">Lock ${open+1}</h2>`;
@@ -238,7 +238,7 @@ const act={
  lock:b=>{read();open=+b.dataset.j;show()}, close:()=>{read();save();open=-1;show()}, check,
  next:()=>{S.view=Math.min(6,S.view+1);open=-1;save();show()}, back:()=>{S.view--;open=-1;save();show()},
  form:()=>{open=2;show()}, ask:()=>{asking=true;barDraw()}, noerase:()=>{asking=false;barDraw()},
- erase:()=>{S=blank();asking=false;open=-1;save();show()}, print:()=>window.print(),
+ resume:()=>{S=saved;saved=null;open=S.end?2:-1;show()}, erase:()=>{S=blank();saved=null;try{localStorage.removeItem(KEY)}catch(e){}asking=false;open=-1;save();show()}, print:()=>window.print(),
  copy:()=>{const c=$('#copied'),no=()=>c.textContent='Copy is blocked here. Print or take a screenshot instead.';try{navigator.clipboard.writeText(reportText()).then(()=>c.textContent='Copied.',no)}catch(e){no()}}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
